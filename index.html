@@ -1000,3 +1000,50 @@ function wxAct(){var v=document.getElementById('bx-i').value.trim();if(v){bxTxt(
 function wxEmo(e){bxEmo(e);wxClose();}
 function wxSendFlag(){bxAdd('<div style="align-self:flex-end">'+sfM+'</div>');wxClose();}
 </script>
+  <script>
+L.shn.cRing="တိုၵ်ႉႁွင်ႉယူႇ...";L.shn.cConn="ၵပ်းသိုပ်ႇယဝ်ႉ";L.shn.cMute="ပိၵ်ႉသဵင်";L.shn.cSpk="ပိုတ်ႇသဵင်လင်";
+L.my.cRing="ခေါ်ဆိုနေသည်...";L.my.cConn="ချိတ်ဆက်ပြီးပါပြီ";L.my.cMute="အသံပိတ်";L.my.cSpk="စပီကာ";
+L.en.cRing="Calling...";L.en.cConn="Connected";L.en.cMute="Mute";L.en.cSpk="Speaker";
+L.zh.cRing="正在呼叫...";L.zh.cConn="已接通";L.zh.cMute="静音";L.zh.cSpk="免提";
+L.th.cRing="กำลังโทร...";L.th.cConn="เชื่อมต่อแล้ว";L.th.cMute="ปิดเสียง";L.th.cSpk="ลำโพง";
+var _curIdx=0,_tmr=null,_sec=0;
+var _ob2=openBox;
+openBox=function(idx){_curIdx=idx;_ob2(idx);};
+bxCall=function(isV){
+var tc=document.getElementById('t-chat');
+var nm=_curIdx===0?L[cur].u1:L[cur].u2;
+var h='<div style="flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 12px;background:#090d16;border-radius:14px;overflow:hidden">';
+if(isV){
+h+='<div style="position:absolute;inset:0;background:radial-gradient(circle,#1e293b,#05070a);display:flex;flex-direction:column;align-items:center;justify-content:center">';
+h+='<div class="av" style="width:90px;height:90px;font-size:26px;margin-bottom:10px">'+(_curIdx===0?'01':'02')+'</div>';
+h+='<div style="font-size:13px;color:#94a3b8">'+nm+'</div></div>';
+h+='<video id="v-me" autoplay muted playsinline style="position:absolute;top:14px;right:14px;width:96px;height:132px;border-radius:10px;border:2px solid var(--gold);object-fit:cover;background:#000;z-index:5"></video>';
+}
+h+='<div style="position:relative;z-index:6;text-align:center;margin-top:10px">';
+if(!isV)h+='<div class="av" style="width:84px;height:84px;margin:0 auto 12px;font-size:24px">'+(_curIdx===0?'01':'02')+'</div>';
+h+='<h3>'+nm+'</h3><div id="c-st" style="color:var(--gold);font-size:13px;margin-top:6px">'+L[cur].cRing+'</div></div>';
+h+='<div style="position:relative;z-index:6;display:flex;gap:24px;align-items:center">';
+h+='<button onclick="this.style.opacity=this.style.opacity==0.4?1:0.4" style="width:48px;height:48px;border-radius:50%;background:#1f2937;border:none;color:#fff;font-size:18px">🔇</button>';
+h+='<button onclick="bxEnd2()" style="width:60px;height:60px;border-radius:50%;background:#ef4444;border:none;color:#fff;font-size:24px">✕</button>';
+h+='<button onclick="this.style.opacity=this.style.opacity==0.4?1:0.4" style="width:48px;height:48px;border-radius:50%;background:#1f2937;border:none;color:#fff;font-size:18px">🔊</button>';
+h+='</div></div>';
+tc.innerHTML=h;
+if(isV&&navigator.mediaDevices){
+navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(s){window._bxs=s;var v=document.getElementById('v-me');if(v)v.srcObject=s;}).catch(function(){});
+}
+_sec=0;
+_tmr=setTimeout(function(){
+var st=document.getElementById('c-st');
+if(st)st.textContent=L[cur].cConn+' 00:00';
+_tmr=setInterval(function(){
+_sec++;var m=String(Math.floor(_sec/60)).padStart(2,'0'),s=String(_sec%60).padStart(2,'0');
+var st2=document.getElementById('c-st');if(st2)st2.textContent=L[cur].cConn+' '+m+':'+s;
+},1000);
+},2000);
+};
+function bxEnd2(){
+if(_tmr){clearTimeout(_tmr);clearInterval(_tmr);_tmr=null;}
+if(window._bxs){window._bxs.getTracks().forEach(function(t){t.stop()});window._bxs=null;}
+openBox(_curIdx);
+}
+  </script>
