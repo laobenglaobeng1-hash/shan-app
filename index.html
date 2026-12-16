@@ -66,6 +66,15 @@ body{background:#000;color:#fff;display:flex;justify-content:center;height:100vh
 .bnav{position:absolute;bottom:0;left:0;right:0;height:58px;background:#000;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;z-index:100}
 .nbtn{flex:1;background:none;border:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.nbtn.active{color:#fff}
 .pbtn{width:44px;height:30px;border-radius:8px;background:#fff;color:#000;font-size:20px;font-weight:900;border-left:3px solid var(--cyan);border-right:3px solid var(--pink);border-top:none;border-bottom:none;cursor:pointer}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}
+.gitem{aspect-ratio:3/4;background:var(--card);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;padding:6px;cursor:pointer}
+.gitem img,.gitem video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pin-tag{position:absolute;top:4px;left:4px;background:var(--pink);color:#fff;font-size:10px;padding:2px 5px;border-radius:4px;z-index:2;font-weight:700}
+.ptabs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
+.ptab{flex:1;padding:10px;background:none;border:none;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+.ptab.active{color:#fff;border-bottom:2px solid var(--gold)}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chip{display:inline-block;padding:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:20px;font-size:12px;margin:4px;color:var(--gold);cursor:pointer}
 </style>
 </head>
 <body>
@@ -182,17 +191,51 @@ body{background:#000;color:#fff;display:flex;justify-content:center;height:100vh
 <div class="cbar"><input type="text" id="minput" data-i18n-ph="phMsg"><button class="btn1" style="width:auto;padding:10px 16px" onclick="sendMsg()" data-i18n="btnSend"></button></div>
 </div>
 </div>
-<div class="panel" id="t-me">
-<div style="text-align:center;padding:24px 0">
-<div class="av" style="width:74px;height:74px;margin:0 auto 12px;font-size:20px">ID</div>
-<div style="font-weight:800;font-size:16px;margin-bottom:6px" id="p-email">user@gmail.com</div>
-<div class="badge" data-i18n="verifiedTag"></div>
-<div style="display:flex;justify-content:center;gap:28px;margin:18px 0 24px">
-<div><b>12</b><div style="font-size:12px;color:var(--muted)" data-i18n="sFollow"></div></div>
-<div><b>580</b><div style="font-size:12px;color:var(--muted)" data-i18n="sFans"></div></div>
-<div><b>2.4K</b><div style="font-size:12px;color:var(--muted)" data-i18n="sLikes"></div></div>
+<div class="panel" id="t-dis">
+<h2 class="ftitle" data-i18n="navDis"></h2>
+<input type="text" class="inp" id="search-inp" oninput="doSearch(this.value)" data-i18n-ph="phSearch">
+<div style="margin-bottom:14px">
+<span class="chip" onclick="quickTag('#ShanYouth')">#ShanYouth</span>
+<span class="chip" onclick="quickTag('#Taunggyi')">#Taunggyi</span>
+<span class="chip" onclick="quickTag('#Lashio')">#Lashio</span>
+<span class="chip" onclick="quickTag('#Mongyai')">#Mongyai</span>
+<span class="chip" onclick="quickTag('#ShanMusic')">#ShanMusic</span>
 </div>
-<button class="btn2" onclick="logout()" data-i18n="navLogout"></button>
+<div id="search-res" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>  
+<div class="panel" id="t-me">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<b id="p-name">Shan Youth</b>
+<button onclick="openSet()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">☰</button>
+</div>
+<div style="text-align:center">
+<label style="cursor:pointer;display:inline-block">
+<div class="av" id="p-av" style="width:74px;height:74px;margin:0 auto 8px;font-size:20px;overflow:hidden">ID</div>
+<input type="file" accept="image/*" style="display:none" onchange="pickAv(this)">
+</label>
+<div style="font-size:13px;color:var(--muted)" id="p-email">@user</div>
+<div style="font-size:12px;color:var(--gold);margin-top:4px;cursor:pointer" onclick="editBio()" id="p-bio" data-i18n="tapBio"></div>
+<div style="display:flex;justify-content:center;gap:26px;margin:14px 0">
+<div><b>12</b><div style="font-size:11px;color:var(--muted)" data-i18n="sFollow"></div></div>
+<div><b>580</b><div style="font-size:11px;color:var(--muted)" data-i18n="sFans"></div></div>
+<div><b>2.4K</b><div style="font-size:11px;color:var(--muted)" data-i18n="sLikes"></div></div>
+</div>
+</div>
+<div class="ptabs">
+<button class="ptab active" onclick="pTab('pub',this)" data-i18n="tabWorks"></button>
+<button class="ptab" onclick="pTab('pri',this)" data-i18n="tabPrivate"></button>
+<button class="ptab" onclick="pTab('lik',this)" data-i18n="tabLiked"></button>
+</div>
+<div class="grid3" id="my-grid"></div>
+</div>
+<div class="drawer" id="set-drawer" style="height:75%">
+<div class="dhead"><span data-i18n="setTitle"></span><button onclick="closeSet()" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div>
+<div style="flex:1;overflow-y:auto">
+<div class="srow"><span data-i18n="setAcc"></span><span style="color:var(--muted)">›</span></div>
+<div class="srow"><span data-i18n="setPriv"></span><input type="checkbox"></div>
+<div class="srow"><span data-i18n="setDown"></span><input type="checkbox" checked></div>
+<div class="srow"><span data-i18n="setClear"></span><span style="color:var(--gold);cursor:pointer" onclick="this.textContent='0 MB'">12.4 MB</span></div>
+<button class="btn2" style="margin-top:18px" onclick="logout()" data-i18n="navLogout"></button>
 </div>
 </div>
 <div class="drawer" id="drawer">
@@ -202,7 +245,7 @@ body{background:#000;color:#fff;display:flex;justify-content:center;height:100vh
 </div>
 <div class="bnav">
 <button class="nbtn active" onclick="bnav('home',this)" data-i18n="navHome"></button>
-<button class="nbtn" onclick="bnav('home',this)" data-i18n="navDis"></button>
+<button class="nbtn" onclick="bnav('dis',this)" data-i18n="navDis"></button>
 <button class="pbtn" onclick="bnav('post',this)">+</button>
 <button class="nbtn" onclick="bnav('chat',this)" data-i18n="navChat"></button>
 <button class="nbtn" onclick="bnav('me',this)" data-i18n="navMe"></button>
@@ -244,6 +287,22 @@ function closeRoom(){document.getElementById('chat-room').style.display='none';d
 function sendMsg(){const i=document.getElementById('minput'),v=i.value.trim();if(!v)return;const box=document.getElementById('msg-box'),m=document.createElement('div');m.className='cbub';m.style.cssText='align-self:flex-end;background:rgba(250,204,21,.2);border:1px solid var(--gold)';m.textContent=v;box.appendChild(m);i.value='';setTimeout(()=>{const r=document.createElement('div');r.className='cbub';r.style.alignSelf='flex-start';r.textContent='✓';box.appendChild(r);box.scrollTop=box.scrollHeight},500)}
 function reportPost(b){b.style.color='#fb7185'}
 function share(){if(navigator.clipboard)navigator.clipboard.writeText(window.location.href)}
+  Object.assign(L.shn,{phSearch:"ၶူၼ်ႉႁႃ ၵူၼ်း ဢမ်ႇၼၼ် ႁူဝ်ၶေႃႈ...",tapBio:"+ သႂ်ႇၶေႃႈၵႂၢမ်းမိုတ်ႈတူဝ်",tabWorks:"ၵၢၼ်ငၢၼ်း",tabPrivate:"သုၼ်ႇတူဝ်",tabLiked:"ထုၵ်ႇၸႂ်",setTitle:"ၵၢၼ်တင်ႈၶႃႈ လႄႈ လွင်ႈလပ်ႉ",setAcc:"ဢၶွင်ႉ လႄႈ လွင်ႈႁူမ်ႇလူမ်ႈ",setPriv:"ဢၶွင်ႉသုၼ်ႇတူဝ်",setDown:"ပၼ်ၶႂၢင်ႉလူတ်ႇဢဝ်",setClear:"ၽဵဝ်ႈပႅတ်ႈၶေႃႈမူၼ်းၵဝ်ႇ"});
+Object.assign(L.my,{phSearch:"လူပုဂ္ဂိုလ် သို့မဟုတ် အကြောင်းအရာ ရှာဖွေပါ...",tapBio:"+ ကိုယ်ရေးအကျဉ်း ထည့်ပါ",tabWorks:"ဗီဒီယိုများ",tabPrivate:"သီးသန့်",tabLiked:"နှစ်သက်သော",setTitle:"ဆက်တင်နှင့် ကိုယ်ရေးလုံခြုံမှု",setAcc:"အကောင့်နှင့် လုံခြုံရေး",setPriv:"သီးသန့်အကောင့်",setDown:"ဒေါင်းလုဒ် ခွင့်ပြုမည်",setClear:"ယာယီဖိုင်များ ရှင်းလင်းမည်"});
+Object.assign(L.en,{phSearch:"Search users or hashtags...",tapBio:"+ Add bio",tabWorks:"Videos",tabPrivate:"Private",tabLiked:"Liked",setTitle:"Settings and privacy",setAcc:"Account & Security",setPriv:"Private account",setDown:"Allow downloads",setClear:"Free up space"});
+Object.assign(L.zh,{phSearch:"搜索用户或热门话题...",tapBio:"+ 添加个人简介",tabWorks:"作品",tabPrivate:"私密",tabLiked:"喜欢",setTitle:"设置与隐私",setAcc:"账号与安全",setPriv:"私密账号",setDown:"允许下载作品",setClear:"释放缓存空间"});
+Object.assign(L.th,{phSearch:"ค้นหาผู้ใช้หรือแฮชแท็ก...",tapBio:"+ เพิ่มประวัติส่วนตัว",tabWorks:"วิดีโอ",tabPrivate:"ส่วนตัว",tabLiked:"ที่ถูกใจ",setTitle:"การตั้งค่าและความเป็นส่วนตัว",setAcc:"บัญชีและความปลอดภัย",setPriv:"บัญชีส่วนตัว",setDown:"อนุญาตให้ดาวน์โหลด",setClear:"ล้างแคช"});
+function bnav(t,b){document.querySelectorAll('.nbtn').forEach(x=>x.classList.remove('active'));if(b.classList.contains('nbtn'))b.classList.add('active');document.getElementById('t-home').style.display=t==='home'?'flex':'none';['t-dis','t-post','t-chat','t-me'].forEach(id=>document.getElementById(id).classList.toggle('active',id==='t-'+t));if(t==='dis')doSearch('')}
+function openSet(){document.getElementById('set-drawer').classList.add('open')}
+function closeSet(){document.getElementById('set-drawer').classList.remove('open')}
+function editBio(){const v=prompt('Bio / Nickname:');if(v){document.getElementById('p-name').textContent=v;document.getElementById('p-bio').textContent=v}}
+function pickAv(i){if(i.files[0]){const u=URL.createObjectURL(i.files[0]);document.getElementById('p-av').innerHTML='<img src="'+u+'" style="width:100%;height:100%;object-fit:cover">'}}
+function pTab(k,b){document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderGrid(k)}
+function renderGrid(k){const g=document.getElementById('my-grid');if(!g)return;if(k==='pri'){g.innerHTML='<div class="gitem">🔒</div>';return}if(k==='lik'){g.innerHTML='<div class="gitem">♥ 1.2K</div><div class="gitem">♥ 845</div>';return}const list=window.myPosts||[{t:L[cur].vTitle1,u:'',tp:''}];g.innerHTML=list.map((x,idx)=>'<div class="gitem" onclick="togglePin(this)">'+(idx===0?'<span class="pin-tag">PIN</span>':'')+(x.tp==='video'?'<video src="'+x.u+'" muted></video>':x.tp==='img'?'<img src="'+x.u+'">':x.t)+'</div>').join('')}
+function togglePin(el){const p=el.querySelector('.pin-tag');if(p)p.remove();else el.insertAdjacentHTML('afterbegin','<span class="pin-tag">PIN</span>')}
+function quickTag(tag){document.getElementById('search-inp').value=tag;doSearch(tag)}
+function doSearch(q){const box=document.getElementById('search-res');const items=[{u:L[cur].u1,t:L[cur].vTitle1},{u:L[cur].u2,t:L[cur].vTitle2}];box.innerHTML=items.filter(x=>(x.u+x.t).toLowerCase().includes(q.toLowerCase())).map(x=>'<div class="cbub"><b>'+x.u+'</b><div style="color:var(--gold);margin-top:4px">'+x.t+'</div></div>').join('')}
+const oldPub=pub;pub=function(){const t=document.getElementById('ntitle').value.trim();window.myPosts=window.myPosts||[];window.myPosts.unshift({t:t||'Post',u:pickedUrl,tp:pickedType});oldPub();renderGrid('pub')};renderGrid('pub');
 setLang('shn');
 </script>
 </body>
