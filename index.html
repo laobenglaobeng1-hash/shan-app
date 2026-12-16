@@ -561,6 +561,60 @@ function renderLp(){document.getElementById('lp-list').innerHTML=Object.keys(LNA
   }
 })();
 </script>
+  <style>.story-row{display:flex;gap:14px;overflow-x:auto;padding:10px 0 14px;border-bottom:1px solid var(--line);scrollbar-width:none}.story-item{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;flex-shrink:0}.story-ring{width:54px;height:54px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--cyan),var(--pink))}.story-ring .av{width:100%;height:100%;border:2px solid #000}.noti-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}.noti-ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}#pro-chat{position:fixed;inset:0;background:#0f1419;z-index:1180;display:none;flex-direction:column;max-width:480px;margin:0 auto}#pro-chat.open{display:flex}.ctool{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#161d26;border-top:1px solid var(--line)}.cico{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:4px}.emoji-box{display:none;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px;background:#161d26;border-top:1px solid var(--line);font-size:22px;text-align:center}.emoji-box.open{display:grid}.voice-pill{display:inline-flex;align-items:center;gap:8px;background:var(--cyan);color:#000;padding:6px 12px;border-radius:16px;font-weight:800;font-size:12px}#call-ui{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1e293b,#05070a);z-index:1300;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:60px 20px;max-width:480px;margin:0 auto}#call-ui.open{display:flex}</style>
+<div id="pro-chat">
+<div class="fset-top" style="gap:10px">
+<button onclick="document.getElementById('pro-chat').classList.remove('open')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">←</button>
+<div class="av" style="width:34px;height:34px;font-size:12px" id="pc-av">01</div>
+<b id="pc-name" style="font-size:15px">@SaiLeng</b>
+<div style="margin-left:auto;display:flex;gap:14px">
+<button onclick="startCall('voice')" style="background:none;border:none;color:#fff;font-size:19px;cursor:pointer">📞</button>
+<button onclick="startCall('video')" style="background:none;border:none;color:#fff;font-size:19px;cursor:pointer">📹</button>
+</div>
+</div>
+<div id="pc-msgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px"></div>
+<div class="emoji-box" id="emoji-box">
+<span onclick="sendEmoji('👋')">👋</span><span onclick="sendEmoji('❤️')">❤️</span><span onclick="sendEmoji('😂')">😂</span><span onclick="sendEmoji('🔥')">🔥</span><span onclick="sendEmoji('👍')">👍</span><span onclick="sendEmoji('🎉')">🎉</span>
+</div>
+<div class="ctool">
+<label class="cico">📷<input type="file" accept="image/*,video/*" style="display:none" onchange="sendChatMedia(this)"></label>
+<input type="text" id="pc-inp" class="inp" style="margin:0;padding:9px 12px;border-radius:20px" data-i18n-ph="phMsg">
+<button class="cico" onclick="sendVoice()">🎤</button>
+<button class="cico" onclick="document.getElementById('emoji-box').classList.toggle('open')">😊</button>
+<button class="btn1" style="width:auto;padding:8px 14px;border-radius:18px" onclick="sendProMsg()" data-i18n="btnSend"></button>
+</div>
+</div>
+<div id="call-ui">
+<div style="text-align:center">
+<div class="av" style="width:88px;height:88px;margin:0 auto 14px;font-size:26px" id="call-av">01</div>
+<h2 id="call-name" style="margin-bottom:6px"></h2>
+<div id="call-status" style="color:var(--gold);font-size:13px"></div>
+</div>
+<video id="local-cam" autoplay muted playsinline style="width:140px;height:190px;border-radius:14px;object-fit:cover;border:2px solid var(--gold);display:none"></video>
+<button onclick="endCall()" style="width:62px;height:62px;border-radius:50%;background:#ef4444;border:none;color:#fff;font-size:24px;cursor:pointer">✕</button>
+</div>
+  <script>
+Object.assign(L.shn,{stCreate:"ၸတ်းႁဵတ်း",ntAct:"လွင်ႈတူင်ႉၼိုင် လႄႈ ၽူႈတိတ်းတၢမ်းမႂ်ႇ",ntActSub:"လႆႈထုၵ်ႇၸႂ်ၶေႃႈၵႂၢမ်းတၢင်းႁၼ်ၸဝ်ႈၵဝ်ႇ",ntSys:"ၶေႃႈပၼ်ၶၢဝ်ႇပိူင်သၢင်ႈ",ntSysSub:"ႁပ်ႉတွၼ်ႈၸဝ်ႈၵဝ်ႇၶဝ်ႈၸူး Shan Youth",callVoice:"တိုၵ်ႉႁွင်ႉသဵင်...",callVideo:"တိုၵ်ႉႁွင်ႉငဝ်းတူင်ႉ..."});
+Object.assign(L.my,{stCreate:"ဖန်တီးမည်",ntAct:"လှုပ်ရှားမှုနှင့် နောက်လိုက်အသစ်များ",ntActSub:"သင်၏ မှတ်ချက်ကို နှစ်သက်ခဲ့သည်",ntSys:"စနစ် အသိပေးချက်များ",ntSysSub:"Shan Youth မှ ကြိုဆိုပါသည်",callVoice:"အသံခေါ်ဆိုနေသည်...",callVideo:"ဗီဒီယိုခေါ်ဆိုနေသည်..."});
+Object.assign(L.en,{stCreate:"Create",ntAct:"Activity & new followers",ntActSub:"liked your comment",ntSys:"System notifications",ntSysSub:"Welcome to Shan Youth",callVoice:"Voice calling...",callVideo:"Video calling..."});
+Object.assign(L.zh,{stCreate:"创建",ntAct:"动态和新粉丝",ntActSub:"赞了你的评论",ntSys:"系统通知",ntSysSub:"欢迎加入 Shan Youth 掸邦青年圈",callVoice:"正在语音呼叫...",callVideo:"正在视频呼叫..."});
+Object.assign(L.th,{stCreate:"สร้าง",ntAct:"กิจกรรมและผู้ติดตามใหม่",ntActSub:"ถูกใจความคิดเห็นของคุณ",ntSys:"การแจ้งเตือนระบบ",ntSysSub:"ยินดีต้อนรับสู่ Shan Youth",callVoice:"กำลังโทรด้วยเสียง...",callVideo:"กำลังวิดีโอคอล..."});
+function openProChat(name,code){document.getElementById('pc-name').textContent=name;document.getElementById('pc-av').textContent=code||'01';document.getElementById('pc-msgs').innerHTML='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div>';document.getElementById('pro-chat').classList.add('open')}
+function sendProMsg(){const i=document.getElementById('pc-inp'),v=i.value.trim();if(!v)return;appendBubble('<div class="cbub" style="align-self:flex-end;background:rgba(250,204,21,.2);border:1px solid var(--gold)">'+v+'</div>');i.value=''}
+function sendEmoji(e){document.getElementById('emoji-box').classList.remove('open');appendBubble('<div style="align-self:flex-end;font-size:34px">'+e+'</div>')}
+function sendVoice(){appendBubble('<div class="voice-pill" style="align-self:flex-end">▶ ıllıı 0:03</div>')}
+function sendChatMedia(inp){const f=inp.files[0];if(!f)return;const u=URL.createObjectURL(f);const h=f.type.startsWith('video')?'<video src="'+u+'" controls style="max-width:180px;border-radius:12px;align-self:flex-end"></video>':'<img src="'+u+'" style="max-width:180px;border-radius:12px;align-self:flex-end">';appendBubble(h)}
+function appendBubble(html){const b=document.getElementById('pc-msgs');b.insertAdjacentHTML('beforeend',html);b.scrollTop=b.scrollHeight}
+function startCall(tp){document.getElementById('call-name').textContent=document.getElementById('pc-name').textContent;document.getElementById('call-av').textContent=document.getElementById('pc-av').textContent;document.getElementById('call-status').textContent=tp==='video'?L[cur].callVideo:L[cur].callVoice;const cam=document.getElementById('local-cam');cam.style.display=tp==='video'?'block':'none';document.getElementById('call-ui').classList.add('open');if(tp==='video'&&navigator.mediaDevices)navigator.mediaDevices.getUserMedia({video:true}).then(s=>{window._st=s;cam.srcObject=s}).catch(()=>{})}
+function endCall(){document.getElementById('call-ui').classList.remove('open');if(window._st){window._st.getTracks().forEach(t=>t.stop());window._st=null}}
+(function(){
+  const tc=document.getElementById('t-chat');
+  if(tc){
+    tc.innerHTML='<h2 class="ftitle" style="text-align:center" data-i18n="navChat"></h2><div class="story-row"><div class="story-item"><div class="av" style="width:54px;height:54px">+</div><span data-i18n="stCreate"></span></div><div class="story-item" onclick="openProChat(L[cur].u1,\'01\')"><div class="story-ring"><div class="av">01</div></div><span>Sai Leng</span></div><div class="story-item" onclick="openProChat(L[cur].u2,\'02\')"><div class="story-ring"><div class="av">02</div></div><span>Nang Mawk</span></div></div><div class="noti-row"><div class="noti-ico" style="background:var(--pink)">⚡</div><div><b data-i18n="ntAct"></b><div style="font-size:12px;color:var(--muted)" data-i18n="ntActSub"></div></div></div><div class="noti-row"><div class="noti-ico" style="background:#1e3a8a">📥</div><div><b data-i18n="ntSys"></b><div style="font-size:12px;color:var(--muted)" data-i18n="ntSysSub"></div></div></div><div class="noti-row" onclick="openProChat(L[cur].u1,\'01\')"><div class="av">01</div><div style="flex:1"><b data-i18n="u1"></b><div style="font-size:12px;color:var(--muted)" data-i18n="chatPreview1"></div></div><span>📷</span></div><div class="noti-row" onclick="openProChat(L[cur].u2,\'02\')"><div class="av">02</div><div style="flex:1"><b data-i18n="u2"></b><div style="font-size:12px;color:var(--muted)" data-i18n="vTitle2"></div></div><span>📷</span></div>';
+  }
+  setLang(cur);
+})();
+  </script>
                                         
                                         
 
