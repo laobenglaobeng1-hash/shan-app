@@ -898,3 +898,35 @@ function bxCall(nm,isV){
 }
 function bxEnd(){if(window._bxs){window._bxs.getTracks().forEach(function(t){t.stop()});window._bxs=null;}showList();}
   </script>
+  <script>
+var sf='<svg style="width:24px;height:16px" viewBox="0 0 3 2"><rect width="3" height="2" fill="#dc2626"/><rect width="3" height="1.33" fill="#15803d"/><rect width="3" height=".67" fill="#facc15"/><circle cx="1.5" cy="1" r=".5" fill="#fff"/></svg>';
+openBox=function(idx){
+var tc=document.getElementById('t-chat');
+var nm=idx===0?L[cur].u1:L[cur].u2;
+var h='<div style="display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #333">';
+h+='<button class="back" onclick="showList()">←</button><b>'+nm+'</b>';
+h+='<button onclick="bxCall(0)" style="margin-left:auto;background:none;border:none;font-size:20px">📞</button>';
+h+='<button onclick="bxCall(1)" style="background:none;border:none;font-size:20px">📹</button></div>';
+h+='<div id="bx-m" style="flex:1;overflow-y:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px">';
+h+='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div></div>';
+h+='<div style="display:flex;gap:10px;padding:6px 0;font-size:20px;overflow-x:auto;align-items:center">';
+h+='<span onclick="bxAdd(\'<div style=align-self:flex-end>\'+sf+\'</div>\')">'+sf+'</span>';
+h+='<span onclick="bxEmo(\'🇲🇲\')">🇲🇲</span><span onclick="bxEmo(\'🇨🇳\')">🇨🇳</span>';
+h+='<span onclick="bxEmo(\'🇹🇭\')">🇹🇭</span><span onclick="bxEmo(\'🇬🇧\')">🇬🇧</span>';
+h+='<span onclick="bxEmo(\'🇺🇸\')">🇺🇸</span><span onclick="bxEmo(\'❤️\')">❤️</span>';
+h+='<span onclick="bxEmo(\'👍\')">👍</span><span onclick="bxEmo(\'😂\')">😂</span></div>';
+h+='<div class="cbar"><label style="font-size:20px">📷<input type="file" accept="image/*,video/*" style="display:none" onchange="bxFile(this)"></label>';
+h+='<button onclick="bxAdd(\'<div class=voice-pill style=align-self:flex-end>▶ 0:04</div>\')" style="background:none;border:none;font-size:20px">🎤</button>';
+h+='<input type="text" id="bx-i" placeholder="'+L[cur].phMsg+'">';
+h+='<button class="btn1" style="width:auto;padding:8px 12px" onclick="bxTxt()">'+L[cur].btnSend+'</button></div>';
+tc.innerHTML=h;
+};
+function bxCall(v){
+var tc=document.getElementById('t-chat');
+var h='<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center">';
+h+='<div><div class="av" style="width:76px;height:76px;margin:0 auto 10px">ID</div>';
+h+='<div style="color:var(--gold)">'+(v?'📹 Video...':'📞 Voice...')+'</div></div>';
+h+='<button onclick="showList()" style="width:56px;height:56px;border-radius:50%;background:#ef4444;border:none;color:#fff;font-size:22px">✕</button></div>';
+tc.innerHTML=h;
+}
+  </script>
