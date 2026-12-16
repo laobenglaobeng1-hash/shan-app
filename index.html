@@ -789,3 +789,8 @@ setLang(cur);
 <script>
 document.querySelectorAll('#t-chat .noti-row').forEach(function(r,idx){if(idx>=2)r.onclick=function(){openProChat(idx===2?L[cur].u1:L[cur].u2,idx===2?'01':'02')}});
 </script>
+  <script>
+['pro-chat','call-ui','side-mask','drawer'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()});
+function goChat(n,c){document.getElementById('cv2-name').textContent=n;document.getElementById('cv2-av').textContent=c;document.getElementById('cv2-msgs').innerHTML='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div>';document.getElementById('chat-v2').style.display='flex'}
+document.querySelectorAll('#t-chat .noti-row').forEach(function(r,i){if(i>=2){r.style.cursor='pointer';r.addEventListener('click',function(){goChat(i===2?L[cur].u1:L[cur].u2,i===2?'01':'02')});r.addEventListener('touchend',function(e){e.preventDefault();goChat(i===2?L[cur].u1:L[cur].u2,i===2?'01':'02')})}});
+  </script>
