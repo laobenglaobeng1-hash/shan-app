@@ -353,6 +353,33 @@ Object.assign(L.th,{setLangTitle:"ภาษาของแอป"});
   setLang(cur);
 })();
 </script>
+  <style>.side-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:none}.side-mask.open{display:block}.side-panel{position:fixed;top:0;right:0;bottom:0;width:82%;max-width:340px;background:#121820;z-index:1001;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;padding:16px;overflow-y:auto;border-left:1px solid var(--line)}.side-panel.open{transform:translateX(0)}.sgrp{font-size:12px;color:var(--muted);margin:14px 0 6px;font-weight:700}.sitem{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;cursor:pointer}.sitem span:last-child{margin-left:auto;color:var(--muted)}</style>
+<div class="side-mask" id="side-mask" onclick="closeSide()"></div>
+<div class="side-panel" id="side-panel">
+<div class="sgrp" data-i18n="gAsset"></div>
+<div class="sitem" onclick="closeSide()"><span>💳</span><span data-i18n="mWallet"></span><span>›</span></div>
+<div class="sgrp" data-i18n="gTools"></div>
+<div class="sitem" onclick="closeSide()"><span>🕒</span><span data-i18n="mActivity"></span><span>›</span></div>
+<div class="sitem" onclick="closeSide()"><span>⬇</span><span data-i18n="mOffline"></span><span>›</span></div>
+<div class="sitem" onclick="closeSide()"><span>⊞</span><span data-i18n="mQr"></span><span>›</span></div>
+<div class="sitem" onclick="closeSide()"><span>❖</span><span data-i18n="mMinis"></span><span>›</span></div>
+<div class="sgrp" data-i18n="gCreator"></div>
+<div class="sitem" onclick="closeSide()"><span>🏪</span><span data-i18n="mBiz"></span><span>›</span></div>
+<div class="sitem" onclick="closeSide()"><span>★</span><span data-i18n="mStudio"></span><span>›</span></div>
+<div class="sitem" onclick="closeSide()"><span>💡</span><span data-i18n="mInsight"></span><span>›</span></div>
+<div class="sitem" onclick="closeSide()"><span>🔥</span><span data-i18n="mPromote"></span><span>›</span></div>
+<div class="sitem" style="margin-top:12px;border-top:1px solid var(--line)" onclick="closeSide();document.getElementById('set-drawer').classList.add('open')"><span>⚙</span><span data-i18n="setTitle"></span><span>›</span></div>
+</div>
+<script>
+Object.assign(L.shn,{gAsset:"ၶူဝ်းၶွင်ငိုၼ်းတွင်း",mWallet:"ထူင်ငိုၼ်း",gTools:"ၶိူင်ႈၸႂ်ႉသုၼ်ႇတူဝ်",mActivity:"သုၼ်ၵၢၼ်တူင်ႉၼိုင်",mOffline:"ငဝ်းတူင်ႉဢမ်ႇၸႂ်ႉၼႅတ်ႉ",mQr:"ၶိဝ်ႇဢႃႇၶူတ်ႉၸဝ်ႈၵဝ်ႇ",mMinis:"ဢႅပ်ႉဢွၼ်ႇမိူင်းတႆး",gCreator:"ၶိူင်ႈၸႂ်ႉၽူႈႁဵတ်းဢွၵ်ႇ",mBiz:"ၶိူင်ႈၸႂ်ႉပၢႆးမၢၵ်ႈမီး",mStudio:"ႁူင်းၵၢၼ်ၽူႈႁဵတ်းဢွၵ်ႇ",mInsight:"ၶေႃႈမူၼ်းၵၢၼ်ၶူၼ်ႉႁႃ",mPromote:"ပိုၼ်ၽႄႈႁႂ်ႈၵူၼ်းႁၼ်ၼမ်"});
+Object.assign(L.my,{gAsset:"ပိုင်ဆိုင်မှု",mWallet:"ပိုက်ဆံအိတ်",gTools:"ကိုယ်ပိုင်ကိရိယာများ",mActivity:"လှုပ်ရှားမှုဗဟို",mOffline:"အော့ဖ်လိုင်းဗီဒီယိုများ",mQr:"သင်၏ QR ကုဒ်",mMinis:"ရှမ်းမီနီအက်ပ်",gCreator:"ဖန်တီးသူကိရိယာများ",mBiz:"စီးပွားရေးလုပ်ငန်းသုံး",mStudio:"ဖန်တီးသူ စတူဒီယို",mInsight:"ရှာဖွေမှု အချက်အလက်",mPromote:"မြှင့်တင်မည်"});
+Object.assign(L.en,{gAsset:"Balance",mWallet:"Wallet",gTools:"Personal tools",mActivity:"Activity center",mOffline:"Offline videos",mQr:"Your QR code",mMinis:"Shan Minis",gCreator:"Creator tools",mBiz:"Business suite",mStudio:"Shan Studio",mInsight:"Creator Search Insights",mPromote:"Promote"});
+Object.assign(L.zh,{gAsset:"资产",mWallet:"钱包",gTools:"个人工具",mActivity:"动态中心",mOffline:"离线视频",mQr:"你的二维码",mMinis:"掸邦小程序",gCreator:"创作经营工具",mBiz:"企业套件",mStudio:"创作者工作室",mInsight:"创作者搜索洞察",mPromote:"推广"});
+Object.assign(L.th,{gAsset:"สินทรัพย์",mWallet:"กระเป๋าเงิน",gTools:"เครื่องมือส่วนตัว",mActivity:"ศูนย์กิจกรรม",mOffline:"วิดีโอออฟไลน์",mQr:"คิวอาร์โค้ดของคุณ",mMinis:"ฉานมินิแอป",gCreator:"เครื่องมือผู้สร้าง",mBiz:"ชุดเครื่องมือธุรกิจ",mStudio:"สตูดิโอผู้สร้าง",mInsight:"ข้อมูลเชิงลึกการค้นหา",mPromote:"โปรโมท"});
+function openSet(){document.getElementById('side-mask').classList.add('open');document.getElementById('side-panel').classList.add('open')}
+function closeSide(){document.getElementById('side-mask').classList.remove('open');document.getElementById('side-panel').classList.remove('open')}
+setLang(cur);
+</script>
 </body>
 </html>
 
