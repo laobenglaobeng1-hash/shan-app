@@ -726,6 +726,62 @@ function endCall(){
   }
   setLang(cur);
 })();
- </script>                                       
-                                        
-
+ </script>      
+  <div id="chat-v2" style="position:fixed;inset:0;background:#0f1419;z-index:2000;display:none;flex-direction:column;max-width:480px;margin:0 auto">
+<div class="fset-top" style="gap:10px">
+<button onclick="document.getElementById('chat-v2').style.display='none'" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">←</button>
+<div class="av" style="width:34px;height:34px;font-size:12px" id="cv2-av">01</div>
+<b id="cv2-name" style="font-size:15px">@SaiLeng</b>
+<div style="margin-left:auto;display:flex;gap:14px">
+<button onclick="v2Call('voice')" style="background:none;border:none;color:#fff;font-size:19px;cursor:pointer">📞</button>
+<button onclick="v2Call('video')" style="background:none;border:none;color:#fff;font-size:19px;cursor:pointer">📹</button>
+</div>
+</div>
+<div id="cv2-msgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px"></div>
+<div class="emoji-box" id="cv2-emo">
+<span onclick="v2Emo('👋')">👋</span><span onclick="v2Emo('❤️')">❤️</span><span onclick="v2Emo('😂')">😂</span><span onclick="v2Emo('🔥')">🔥</span><span onclick="v2Emo('👍')">👍</span><span onclick="v2Emo('🎉')">🎉</span>
+</div>
+<div class="plus-grid" id="cv2-plus">
+<label class="pitem"><div class="pcircle">🖼</div><span data-i18n="pmAlbum"></span><input type="file" accept="image/*,video/*" style="display:none" onchange="v2Media(this)"></label>
+<label class="pitem"><div class="pcircle">📷</div><span data-i18n="pmCam"></span><input type="file" accept="image/*" capture="environment" style="display:none" onchange="v2Media(this)"></label>
+<div class="pitem" onclick="v2Emo('🐱')"><div class="pcircle">🐱</div><span data-i18n="pmPet"></span></div>
+<div class="pitem" onclick="v2Emo('🎮')"><div class="pcircle">🎮</div><span data-i18n="pmGame"></span></div>
+<div class="pitem" onclick="v2Emo('💌')"><div class="pcircle">💌</div><span data-i18n="pmCard"></span></div>
+<div class="pitem" onclick="v2Emo('🔄')"><div class="pcircle">🔄</div><span data-i18n="pmSwap"></span></div>
+<div class="pitem" onclick="v2Add('<div class=cbub style=align-self:flex-end>🎬 '+L[cur].vTitle1+'</div>')"><div class="pcircle">▶</div><span data-i18n="pmShareV"></span></div>
+</div>
+<div class="ctool">
+<label class="cico">📷<input type="file" accept="image/*,video/*" style="display:none" onchange="v2Media(this)"></label>
+<input type="text" id="cv2-inp" class="inp" style="margin:0;padding:9px 12px;border-radius:20px" data-i18n-ph="phMsg">
+<button class="cico" onclick="v2Voice()">🎤</button>
+<button class="cico" onclick="document.getElementById('cv2-emo').classList.toggle('open')">😊</button>
+<button class="cico" onclick="document.getElementById('cv2-plus').classList.toggle('open')">⊕</button>
+<button class="btn1" style="width:auto;padding:8px 14px;border-radius:18px" onclick="v2Send()" data-i18n="btnSend"></button>
+</div>
+</div>
+<div id="call-v2" style="position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1e293b,#05070a);z-index:2100;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:60px 20px;max-width:480px;margin:0 auto">
+<div style="text-align:center">
+<div class="av" style="width:88px;height:88px;margin:0 auto 14px;font-size:26px" id="ca2-av">01</div>
+<h2 id="ca2-name" style="margin-bottom:6px"></h2>
+<div id="ca2-st" style="color:var(--gold);font-size:13px"></div>
+</div>
+<video id="ca2-cam" autoplay muted playsinline style="width:140px;height:190px;border-radius:14px;object-fit:cover;border:2px solid var(--gold);display:none"></video>
+<button onclick="v2EndCall()" style="width:62px;height:62px;border-radius:50%;background:#ef4444;border:none;color:#fff;font-size:24px;cursor:pointer">✕</button>
+</div>
+<script>
+function openProChat(n,c){
+  document.getElementById('cv2-name').textContent=n;
+  document.getElementById('cv2-av').textContent=c||'01';
+  document.getElementById('cv2-msgs').innerHTML='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div>';
+  document.getElementById('chat-v2').style.display='flex';
+}
+function v2Add(h){var b=document.getElementById('cv2-msgs');b.insertAdjacentHTML('beforeend',h);b.scrollTop=b.scrollHeight}
+function v2Send(){var i=document.getElementById('cv2-inp'),v=i.value.trim();if(!v)return;v2Add('<div class="cbub" style="align-self:flex-end;background:rgba(250,204,21,.2);border:1px solid var(--gold)">'+v+'</div>');i.value=''}
+function v2Emo(e){document.getElementById('cv2-emo').classList.remove('open');document.getElementById('cv2-plus').classList.remove('open');v2Add('<div style="align-self:flex-end;font-size:34px">'+e+'</div>')}
+function v2Voice(){v2Add('<div class="voice-pill" style="align-self:flex-end">▶ ıllıı 0:03</div>')}
+function v2Media(inp){var f=inp.files[0];if(!f)return;var u=URL.createObjectURL(f);v2Add('<img src="'+u+'" style="max-width:160px;border-radius:12px;align-self:flex-end">')}
+function v2Call(tp){document.getElementById('ca2-name').textContent=document.getElementById('cv2-name').textContent;document.getElementById('ca2-av').textContent=document.getElementById('cv2-av').textContent;document.getElementById('ca2-st').textContent=tp==='video'?'Video calling...':'Voice calling...';var c=document.getElementById('ca2-cam');c.style.display=tp==='video'?'block':'none';document.getElementById('call-v2').style.display='flex';if(tp==='video'&&navigator.mediaDevices)navigator.mediaDevices.getUserMedia({video:true}).then(function(s){window._s2=s;c.srcObject=s}).catch(function(){})}
+function v2EndCall(){document.getElementById('call-v2').style.display='none';if(window._s2){window._s2.getTracks().forEach(function(t){t.stop()});window._s2=null}}
+document.addEventListener('click',function(e){var r=e.target.closest('#t-chat .noti-row');if(r){var b=r.querySelector('b');if(b)openProChat(b.textContent,r.querySelector('.av')?.textContent||'01')}});
+setLang(cur);
+</script>
