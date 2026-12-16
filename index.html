@@ -482,6 +482,48 @@ function renderLp(){document.getElementById('lp-list').innerHTML=Object.keys(LNA
   }
   if(cards[4]&&!document.getElementById('more-disp')){
     cards[4].insertAdjacentHTML('beforeend','<div id="more-disp"><div class="frow"><span>✉</span><span data-i18n="siInboxSet"></span><span class="rval">›</span></div><div class="frow"><span>🕒</span><span data-i18n="mActivity"></span><span class="rval">›</span></div><div class="frow"><span>👥</span><span data-i18n="siAud"></span><span class="rval">›</span></div><div class="frow"><span>📣</span><span data-i18n="siAds"></span><span class="rval">›</span></div><div class="frow"><span>▶</span><span data-i18n="siPlay"></span><span class="rval">›</span></div><div class="frow"><span>♿</span><span data-i18n="siAccs"></span><span class="rval">›</span></div><div class="frow"><span>📍</span><span data-i18n="siLoc"></span><span class="rval">›</span></div></div>');
+    <style>#music-page,#user-page{position:fixed;inset:0;background:#0f1419;z-index:1150;display:none;flex-direction:column;max-width:480px;margin:0 auto}#music-page.open,#user-page.open{display:flex}.pause-ico{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:54px;color:rgba(255,255,255,.8);pointer-events:none;z-index:15;display:none}</style>
+<div id="music-page">
+<div class="fset-top"><button onclick="this.parentElement.parentElement.classList.remove('open')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">←</button><span data-i18n="siMusic"></span></div>
+<div class="fset-body" style="text-align:center">
+<div class="disc" style="margin-top:16px">♪</div>
+<h3 id="mp-title" style="color:var(--gold);margin-bottom:6px"></h3>
+<div style="font-size:12px;color:var(--muted);margin-bottom:18px">1.4K Videos</div>
+<button class="btn1" onclick="useSound()" data-i18n="btnUseSound"></button>
+</div>
+</div>
+<div id="user-page">
+<div class="fset-top"><button onclick="this.parentElement.parentElement.classList.remove('open')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">←</button><span id="up-title">@User</span></div>
+<div class="fset-body" style="text-align:center">
+<div class="av" id="up-av" style="width:74px;height:74px;margin:10px auto;font-size:20px">01</div>
+<div style="font-weight:800;font-size:16px;margin-bottom:12px" id="up-name"></div>
+<div style="display:flex;gap:10px;margin-bottom:18px">
+<button class="btn1" style="flex:1" onclick="this.textContent='✓'" data-i18n="tabFollowing"></button>
+<button class="btn2" style="flex:1" onclick="msgUser()" data-i18n="navChat"></button>
+</div>
+<div class="grid3"><div class="gitem" data-i18n="vTitle1"></div><div class="gitem" data-i18n="vTitle2"></div></div>
+</div>
+</div>
+<script>
+Object.assign(L.shn,{btnUseSound:"ၸႂ်ႉသဵင်ၽဵင်းၼႆႉထၢႆႇငဝ်းတူင်ႉ"});
+Object.assign(L.my,{btnUseSound:"ဤတေးသံဖြင့် ဗီဒီယိုရိုက်မည်"});
+Object.assign(L.en,{btnUseSound:"Use this sound"});
+Object.assign(L.zh,{btnUseSound:"拍同款原声"});
+Object.assign(L.th,{btnUseSound:"ใช้เสียงนี้"});
+function openMusic(m){document.getElementById('mp-title').textContent=m;document.getElementById('music-page').classList.add('open')}
+function useSound(){document.getElementById('music-page').classList.remove('open');bnav('post',document.querySelector('.pbtn'))}
+function openUser(u,code){document.getElementById('up-title').textContent=u;document.getElementById('up-name').textContent=u;document.getElementById('up-av').textContent=code||'01';document.getElementById('user-page').classList.add('open')}
+function msgUser(){const u=document.getElementById('up-name').textContent;document.getElementById('user-page').classList.remove('open');bnav('chat',document.querySelectorAll('.nbtn')[2]);openRoom(u)}
+(function(){
+  document.querySelectorAll('.slide').forEach(s=>{
+    s.insertAdjacentHTML('beforeend','<div class="pause-ico">▶</div>');
+    s.addEventListener('click',function(e){if(e.target.closest('button,.av,.mus,.auth'))return;const v=this.querySelector('video'),ic=this.querySelector('.pause-ico');if(v){if(v.paused){v.play();ic.style.display='none'}else{v.pause();ic.style.display='block'}}else{ic.style.display=ic.style.display==='block'?'none':'block'}});
+    const mus=s.querySelector('.mus');if(mus)mus.onclick=()=>openMusic(mus.textContent);
+    const auth=s.querySelector('.auth');if(auth)auth.onclick=()=>openUser(auth.textContent,s.querySelector('.av')?.textContent?.slice(0,2));
+  });
+  setLang(cur);
+})();
+</script>
   }
   const row=document.getElementById('fset-lang-val');
   if(row&&row.parentElement)row.parentElement.onclick=openLangPage;
