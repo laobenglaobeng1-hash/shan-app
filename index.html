@@ -861,3 +861,40 @@ var _sl=setLang;
 setLang=function(l){_sl(l);showList();};
 showList();
   </script>
+  <script>
+var shanSvg='<svg style="width:26px;height:17px;border-radius:2px;vertical-align:middle" viewBox="0 0 300 200"><rect width="300" height="66.7" fill="#facc15"/><rect width="300" height="66.7" y="66.7" fill="#15803d"/><rect width="300" height="66.7" y="133.3" fill="#dc2626"/><circle cx="150" cy="100" r="54" fill="#fff"/></svg>';
+var shanBig='<svg style="width:42px;height:28px;border-radius:3px" viewBox="0 0 300 200"><rect width="300" height="66.7" fill="#facc15"/><rect width="300" height="66.7" y="66.7" fill="#15803d"/><rect width="300" height="66.7" y="133.3" fill="#dc2626"/><circle cx="150" cy="100" r="54" fill="#fff"/></svg>';
+var _ob=openBox;
+openBox=function(idx){
+  var tc=document.getElementById('t-chat');
+  var nm=idx===0?L[cur].u1:L[cur].u2;
+  tc.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #333">'
+  +'<button class="back" onclick="showList()">←</button><b>'+nm+'</b>'
+  +'<div style="margin-left:auto;display:flex;gap:12px">'
+  +'<button onclick="bxCall(\''+nm+'\',0)" style="background:none;border:none;color:#fff;font-size:20px">📞</button>'
+  +'<button onclick="bxCall(\''+nm+'\',1)" style="background:none;border:none;color:#fff;font-size:20px">📹</button>'
+  +'</div></div>'
+  +'<div id="bx-m" style="flex:1;overflow-y:auto;padding:10px 0;display:flex;flex-direction:column;gap:8px">'
+  +'<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div></div>'
+  +'<div style="display:flex;gap:10px;padding:6px 0;font-size:21px;overflow-x:auto;align-items:center">'
+  +'<span onclick="bxEmo(\'👋\')">👋</span><span onclick="bxEmo(\'❤️\')">❤️</span><span onclick="bxEmo(\'😂\')">😂</span><span onclick="bxEmo(\'🔥\')">🔥</span>'
+  +'<span onclick="bxAdd(\'<div style=align-self:flex-end>\'+shanBig+\'</div>\')">'+shanSvg+'</span>'
+  +'<span onclick="bxEmo(\'🇲🇲\')">🇲🇲</span><span onclick="bxEmo(\'🇨🇳\')">🇨🇳</span><span onclick="bxEmo(\'🇹🇭\')">🇹🇭</span>'
+  +'<span onclick="bxEmo(\'🇬🇧\')">🇬🇧</span><span onclick="bxEmo(\'🇺🇸\')">🇺🇸</span><span onclick="bxEmo(\'🇯🇵\')">🇯🇵</span><span onclick="bxEmo(\'🇰🇷\')">🇰🇷</span></div>'
+  +'<div class="cbar"><label style="font-size:20px;padding:4px">📷<input type="file" accept="image/*,video/*" style="display:none" onchange="bxFile(this)"></label>'
+  +'<button onclick="bxVoice()" style="background:none;border:none;color:#fff;font-size:20px">🎤</button>'
+  +'<input type="text" id="bx-i" placeholder="'+L[cur].phMsg+'">'
+  +'<button class="btn1" style="width:auto;padding:8px 12px" onclick="bxTxt()">'+L[cur].btnSend+'</button></div>';
+};
+function bxVoice(){bxAdd('<div class="voice-pill" style="align-self:flex-end">▶ ıllıı 0:04</div>');}
+function bxCall(nm,isV){
+  var tc=document.getElementById('t-chat');
+  tc.innerHTML='<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 10px;text-align:center">'
+  +'<div><div class="av" style="width:80px;height:80px;margin:0 auto 12px;font-size:22px">ID</div>'
+  +'<h3>'+nm+'</h3><div style="color:var(--gold);font-size:13px;margin-top:6px">'+(isV?'📹 Video...':'📞 Voice...')+'</div></div>'
+  +'<video id="bx-cam" autoplay muted playsinline style="width:140px;height:180px;border-radius:12px;border:2px solid var(--gold);object-fit:cover;display:'+(isV?'block':'none')+'"></video>'
+  +'<button onclick="bxEnd()" style="width:58px;height:58px;border-radius:50%;background:#ef4444;border:none;color:#fff;font-size:22px">✕</button></div>';
+  if(isV&&navigator.mediaDevices){navigator.mediaDevices.getUserMedia({video:true}).then(function(s){window._bxs=s;document.getElementById('bx-cam').srcObject=s;}).catch(function(){});}
+}
+function bxEnd(){if(window._bxs){window._bxs.getTracks().forEach(function(t){t.stop()});window._bxs=null;}showList();}
+  </script>
