@@ -380,6 +380,81 @@ function openSet(){document.getElementById('side-mask').classList.add('open');do
 function closeSide(){document.getElementById('side-mask').classList.remove('open');document.getElementById('side-panel').classList.remove('open')}
 setLang(cur);
 </script>
+  <style>#full-set{position:fixed;inset:0;background:#0f1419;z-index:1100;display:none;flex-direction:column;max-width:480px;margin:0 auto}#full-set.open{display:flex}.fset-top{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:17px;font-weight:800}.fset-body{flex:1;overflow-y:auto;padding:10px 16px 40px}.fgrp{font-size:12px;color:var(--muted);margin:16px 0 6px;font-weight:700}.fcard{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}.frow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px;cursor:pointer}.frow:last-child{border-bottom:none}.frow .rval{margin-left:auto;color:var(--muted);font-size:13px}</style>
+<div id="full-set">
+<div class="fset-top"><button onclick="closeFullSet()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">←</button><span data-i18n="setTitle"></span></div>
+<div class="fset-body">
+<div class="fgrp" data-i18n="sgAct"></div>
+<div class="fcard">
+<div class="frow"><span>▶</span><span data-i18n="siPosts"></span><span class="rval">›</span></div>
+<div class="frow"><span>🎥</span><span data-i18n="siPref"></span><span class="rval">›</span></div>
+<div class="frow"><span>📡</span><span data-i18n="siLive"></span><span class="rval">›</span></div>
+<div class="frow"><span>🔔</span><span data-i18n="setNotif"></span><span class="rval">›</span></div>
+<div class="frow"><span>⏳</span><span data-i18n="siTime"></span><span class="rval">›</span></div>
+<div class="frow"><span>⌂</span><span data-i18n="siFam"></span><span class="rval">›</span></div>
+</div>
+<div class="fgrp" data-i18n="sgAcc"></div>
+<div class="fcard">
+<div class="frow"><span>👤</span><span data-i18n="siAcc"></span><span class="rval">›</span></div>
+<div class="frow"><span>🛡</span><span data-i18n="siSec"></span><span class="rval">›</span></div>
+<div class="frow"><span>📈</span><span data-i18n="siAna"></span><span class="rval">›</span></div>
+<div class="frow" onclick="share()"><span>↗</span><span data-i18n="siShareP"></span><span class="rval">›</span></div>
+</div>
+<div class="fgrp" data-i18n="sgVis"></div>
+<div class="fcard">
+<div class="frow"><span>🔒</span><span data-i18n="setPriv"></span><span class="rval"><input type="checkbox"></span></div>
+<div class="frow"><span>⊘</span><span data-i18n="siBlock"></span><span class="rval">›</span></div>
+</div>
+<div class="fgrp" data-i18n="sgInt"></div>
+<div class="fcard">
+<div class="frow"><span>💬</span><span data-i18n="btnComment"></span><span class="rval">›</span></div>
+<div class="frow"><span>@</span><span data-i18n="siMent"></span><span class="rval">›</span></div>
+<div class="frow"><span>✉</span><span data-i18n="navChat"></span><span class="rval">›</span></div>
+<div class="frow"><span>⬇</span><span data-i18n="setDown"></span><span class="rval"><input type="checkbox" checked></span></div>
+<div class="frow"><span>♥</span><span data-i18n="tabLiked"></span><span class="rval">›</span></div>
+<div class="frow"><span>👣</span><span data-i18n="siVis"></span><span class="rval"><input type="checkbox" checked></span></div>
+</div>
+<div class="fgrp" data-i18n="sgDisp"></div>
+<div class="fcard">
+<div class="frow"><span>♪</span><span data-i18n="siMusic"></span><span class="rval">›</span></div>
+<div class="frow" onclick="closeFullSet();toggleLangPop()"><span>A</span><span data-i18n="setLangTitle"></span><span class="rval" style="color:var(--gold)" id="fset-lang-val">ၸိုင်ႈတႆး ›</span></div>
+<div class="frow"><span>🌓</span><span data-i18n="siTheme"></span><span class="rval">›</span></div>
+</div>
+<div class="fgrp" data-i18n="sgCache"></div>
+<div class="fcard">
+<div class="frow"><span>⬇</span><span data-i18n="mOffline"></span><span class="rval">›</span></div>
+<div class="frow" onclick="this.querySelector('.rval').textContent='0 MB'"><span>🗑</span><span data-i18n="setClear"></span><span class="rval" style="color:var(--gold)">12.4 MB</span></div>
+<div class="frow"><span>⚡</span><span data-i18n="setData"></span><span class="rval"><input type="checkbox"></span></div>
+<div class="frow"><span>🖼</span><span data-i18n="siWall"></span><span class="rval">›</span></div>
+</div>
+<div class="fgrp" data-i18n="sgHelp"></div>
+<div class="fcard">
+<div class="frow"><span>🎧</span><span data-i18n="setHelp"></span><span class="rval">›</span></div>
+<div class="frow"><span>🔐</span><span data-i18n="siPrivC"></span><span class="rval">›</span></div>
+<div class="frow"><span>ℹ</span><span data-i18n="setPolicy"></span><span class="rval">›</span></div>
+</div>
+<div class="fgrp" data-i18n="sgLogin"></div>
+<div class="fcard">
+<div class="frow" onclick="closeFullSet();logout()"><span>⇄</span><span data-i18n="siSwitch"></span><span class="rval">›</span></div>
+<div class="frow" onclick="closeFullSet();logout()"><span>🚪</span><span style="color:#fb7185" data-i18n="navLogout"></span><span class="rval">›</span></div>
+</div>
+<div style="text-align:center;color:var(--muted
 </body>
 </html>
+                                        <script>
+Object.assign(L.shn,{sgAct:"လွင်ႈတူင်ႉၼိုင်",siPosts:"ၸတ်းၵၢၼ်ငဝ်းတူင်ႉ",siPref:"လွင်ႈထုၵ်ႇၸႂ်ၼႂ်းႁူဝ်ၶေႃႈ",siLive:"ထၢႆႇသိုဝ်ႈ (LIVE)",siTime:"ၶၢဝ်းယၢမ်း လႄႈ ပၢႆးယူႇလီ",siFam:"ပိူင်ၸႂ်ႉတိုဝ်းၼႂ်းမုင်ႉႁေႃႁိူၼ်း",sgAcc:"ဢၶွင်ႉ",siAcc:"ၶေႃႈမူၼ်းဢၶွင်ႉ",siSec:"လွင်ႈႁူမ်ႇလူမ်ႈ",siAna:"ၵၢၼ်ထတ်းသၢင်ၶေႃႈမူၼ်း",siShareP:"ပၼ်ႇပုၼ်ႈၼႃႈႁိူၼ်း",sgVis:"လွင်ႈႁၼ်လႆႈ",siBlock:"ဢၶွင်ႉဢၼ်ႁႄႉဝႆႉ",sgInt:"ၵၢၼ်ၵပ်းသိုပ်ႇ",siMent:"ၵၢၼ်ဢၢင်ႈဢိင်",siVis:"ၽူႈမႃးဢႅဝ်ႇလႄႇ",sgDisp:"ၼႄႁၢင်ႈ",siMusic:"ၽဵင်းၵႂၢမ်း",siTheme:"ပိူင်ၼႄႁၢင်ႈ",sgCache:"ၶေႃႈမူၼ်း လႄႈ ၼႅတ်ႉ",siWall:"ႁၢင်ႈပိုၼ်ႉလင်",sgHelp:"ၵၢၼ်ၸွႆႈထႅမ်",siPrivC:"သုၼ်လွင်ႈလပ်ႉ",sgLogin:"ၶဝ်ႈၸႂ်ႉ",siSwitch:"လႅၵ်ႈလၢႆႈဢၶွင်ႉ"});
+Object.assign(L.my,{sgAct:"လှုပ်ရှားမှု",siPosts:"ဗီဒီယိုများ စီမံရန်",siPref:"အကြောင်းအရာ နှစ်သက်မှု",siLive:"တိုက်ရိုက်ထုတ်လွှင့်မှု",siTime:"အချိန်နှင့် ကျန်းမာရေး",siFam:"မိသားစု စောင့်ရှောက်မှု",sgAcc:"အကောင့်",siAcc:"အကောင့် အချက်အလက်",siSec:"လုံခြုံရေးနှင့် ခွင့်ပြုချက်",siAna:"ဒေတာ ခွဲခြမ်းစိတ်ဖြာမှု",siShareP:"ပရိုဖိုင် မျှဝေရန်",sgVis:"မြင်နိုင်စွမ်း",siBlock:"ပိတ်ပင်ထားသော အကောင့်များ",sgInt:"အပြန်အလှန် ဆက်သွယ်မှု",siMent:"ဖော်ပြခြင်းများ",siVis:"ပရိုဖိုင် ကြည့်ရှုသူများ",sgDisp:"အကြောင်းအရာနှင့် ပြသမှု",siMusic:"တေးဂီတ",siTheme:"ပြသမှု ပုံစံ",sgCache:"ယာယီဖိုင်နှင့် အင်တာနက်",siWall:"နောက်ခံပုံ",sgHelp:"အကူအညီနှင့် အချက်အလက်",siPrivC:"ကိုယ်ရေးလုံခြုံမှု ဗဟို",sgLogin:"ဝင်ရောက်ခြင်း",siSwitch:"အကောင့် ပြောင်းလဲမည်"});
+Object.assign(L.en,{sgAct:"Activity",siPosts:"Manage posts",siPref:"Content preferences",siLive:"LIVE",siTime:"Time and well-being",siFam:"Family Pairing",sgAcc:"Account",siAcc:"Account",siSec:"Security and permissions",siAna:"Analytics",siShareP:"Share profile",sgVis:"Visibility",siBlock:"Blocked accounts",sgInt:"Interactions",siMent:"Mentions",siVis:"Profile views",sgDisp:"Content & Display",siMusic:"Music",siTheme:"Display",sgCache:"Cache & Cellular",siWall:"Wallpaper",sgHelp:"Support & About",siPrivC:"Privacy Center",sgLogin:"Login",siSwitch:"Switch account"});
+Object.assign(L.zh,{sgAct:"活动",siPosts:"管理作品",siPref:"内容偏好",siLive:"直播",siTime:"时间与健康",siFam:"家庭模式",sgAcc:"账号",siAcc:"账号",siSec:"安全与权限",siAna:"数据分析",siShareP:"分享主页",sgVis:"可见性",siBlock:"屏蔽的账号",sgInt:"互动",siMent:"提及",siVis:"访客",sgDisp:"内容与显示",siMusic:"音乐",siTheme:"展示",siCache:"缓存和移动网络",siWall:"壁纸",siHelp:"帮助和信息",siPrivC:"隐私中心",siLogin:"登录",siSwitch:"切换账号"});
+Object.assign(L.th,{sgAct:"กิจกรรม",siPosts:"จัดการโพสต์",siPref:"การตั้งค่าเนื้อหา",siLive:"ไลฟ์",siTime:"เวลาและสุขภาวะ",siFam:"การจับคู่ครอบครัว",sgAcc:"บัญชี",siAcc:"บัญชี",siSec:"ความปลอดภัยและสิทธิ์",siAna:"การวิเคราะห์",siShareP:"แชร์โปรไฟล์",sgVis:"การมองเห็น",siBlock:"บัญชีที่บล็อก",sgInt:"การโต้ตอบ",siMent:"การกล่าวถึง",siVis:"ผู้เข้าชมโปรไฟล์",sgDisp:"เนื้อหาและการแสดงผล",siMusic:"เพลง",siTheme:"การแสดงผล",siCache:"แคชและเซลลูลาร์",siWall:"วอลเปเปอร์",siHelp:"การสนับสนุนและข้อมูล",siPrivC:"ศูนย์ความเป็นส่วนตัว",siLogin:"เข้าสู่ระบบ",siSwitch:"สลับบัญชี"});
+function closeFullSet(){document.getElementById('full-set').classList.remove('open')}
+(function(){
+  const sp=document.getElementById('side-panel');
+  if(sp&&sp.lastElementChild)sp.lastElementChild.onclick=function(){closeSide();document.getElementById('full-set').classList.add('open')};
+  const oldSet2=setLang;setLang=function(l){oldSet2(l);const v=document.getElementById('fset-lang-val');if(v)v.textContent=LNAME[l]+' ›'};
+  setLang(cur);
+})();
+</script>
+                                        
+                                        
 
