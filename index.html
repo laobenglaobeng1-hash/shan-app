@@ -455,6 +455,28 @@ function closeFullSet(){document.getElementById('full-set').classList.remove('op
   setLang(cur);
 })();
 </script>
+  <style>#lang-page{position:fixed;inset:0;background:#0f1419;z-index:1200;display:none;flex-direction:column;max-width:480px;margin:0 auto}#lang-page.open{display:flex}</style>
+<div id="lang-page">
+<div class="fset-top" style="justify-content:space-between">
+<button onclick="closeLangPage()" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer" data-i18n="btnBack"></button>
+<span data-i18n="setLangTitle"></span>
+<button onclick="doneLangPage()" style="background:none;border:none;color:var(--gold);font-size:14px;font-weight:800;cursor:pointer" data-i18n="btnDone"></button>
+</div>
+<div class="fset-body"><div class="fcard" id="lp-list"></div></div>
+</div>
+<script>
+Object.assign(L.shn,{btnDone:"ယဝ်ႉတူဝ်ႈ"});Object.assign(L.my,{btnDone:"ပြီးပြီ"});Object.assign(L.en,{btnDone:"Done"});Object.assign(L.zh,{btnDone:"完成"});Object.assign(L.th,{btnDone:"เสร็จสิ้น"});
+let tmpLang=cur;
+function openLangPage(){tmpLang=cur;renderLp();document.getElementById('lang-page').classList.add('open')}
+function closeLangPage(){document.getElementById('lang-page').classList.remove('open')}
+function doneLangPage(){setLang(tmpLang);closeLangPage()}
+function renderLp(){document.getElementById('lp-list').innerHTML=Object.keys(LNAME).map(k=>'<div class="frow" onclick="tmpLang=\''+k+'\';renderLp()"><span>'+LNAME[k]+'</span><span class="radio" style="'+(tmpLang===k?'border-color:var(--pink);background:var(--pink)':'')+'"></span></div>').join('')}
+(function(){
+  const row=document.getElementById('fset-lang-val');
+  if(row&&row.parentElement)row.parentElement.onclick=openLangPage;
+  setLang(cur);
+})();
+</script>
                                         
                                         
 
