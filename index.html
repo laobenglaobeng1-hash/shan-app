@@ -645,6 +645,87 @@ function appendBubble(h){const b=document.getElementById('pc-msgs');b.insertAdja
   setLang(cur);
 })();
 </script>
-                                        
+ <script>
+L.shn.pmAlbum="ၶႅပ်းႁၢင်ႈ";L.shn.pmCam="ၵွင်ႈထၢႆႇ";
+L.shn.pmPet="တူဝ်သတ်းဢွၼ်ႇ";L.shn.pmGame="လဵၼ်ႈၵဵမ်း";
+L.shn.pmCard="ဝႂ်ၶေႃႈၵႂၢမ်း";L.shn.pmSwap="လႅၵ်ႈၶႅပ်းႁၢင်ႈ";
+L.shn.pmShareV="ပၼ်ႇပုၼ်ႈငဝ်းတူင်ႉ";
+L.my.pmAlbum="ဓာတ်ပုံ";L.my.pmCam="ကင်မရာ";
+L.my.pmPet="ချစ်စရာအကောင်လေး";L.my.pmGame="ဂိမ်းဆော့မည်";
+L.my.pmCard="နှုတ်ခွန်းဆက်ကတ်";L.my.pmSwap="ပုံလဲမည်";
+L.my.pmShareV="ဗီဒီယိုမျှဝေမည်";
+L.en.pmAlbum="Album";L.en.pmCam="Camera";
+L.en.pmPet="Chat Pet";L.en.pmGame="Play Game";
+L.en.pmCard="Greeting Card";L.en.pmSwap="Photo Swap";
+L.en.pmShareV="Share Post";
+L.zh.pmAlbum="相册";L.zh.pmCam="相机";
+L.zh.pmPet="热聊萌宠";L.zh.pmGame="来一局";
+L.zh.pmCard="贺卡";L.zh.pmSwap="以图换图";
+L.zh.pmShareV="分享发布内容";
+L.th.pmAlbum="อัลบั้ม";L.th.pmCam="กล้อง";
+L.th.pmPet="สัตว์เลี้ยงแชท";L.th.pmGame="เล่นเกม";
+L.th.pmCard="การ์ดอวยพร";L.th.pmSwap="สลับรูปภาพ";
+L.th.pmShareV="แชร์โพสต์";
+function openProChat(n,c){
+  document.getElementById('pc-name').textContent=n;
+  document.getElementById('pc-av').textContent=c||'01';
+  var m=document.getElementById('pc-msgs');
+  m.innerHTML='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div>';
+  document.getElementById('pro-chat').classList.add('open');
+}
+function sendProMsg(){
+  var i=document.getElementById('pc-inp'),v=i.value.trim();
+  if(!v)return;
+  appendBubble('<div class="cbub" style="align-self:flex-end;background:rgba(250,204,21,.2);border:1px solid var(--gold)">'+v+'</div>');
+  i.value='';
+}
+function sendEmoji(e){
+  document.getElementById('emoji-box').classList.remove('open');
+  appendBubble('<div style="align-self:flex-end;font-size:34px">'+e+'</div>');
+}
+function sendVoice(){
+  appendBubble('<div class="voice-pill" style="align-self:flex-end">▶ ıllıı 0:03</div>');
+}
+function sendChatMedia(inp){
+  var f=inp.files[0];if(!f)return;
+  var u=URL.createObjectURL(f);
+  var h=f.type.startsWith('video')?'<video src="'+u+'" controls style="max-width:180px;border-radius:12px;align-self:flex-end"></video>':'<img src="'+u+'" style="max-width:180px;border-radius:12px;align-self:flex-end">';
+  appendBubble(h);
+}
+function appendBubble(h){
+  var b=document.getElementById('pc-msgs');
+  b.insertAdjacentHTML('beforeend',h);
+  b.scrollTop=b.scrollHeight;
+}
+function startCall(tp){
+  document.getElementById('call-name').textContent=document.getElementById('pc-name').textContent;
+  document.getElementById('call-av').textContent=document.getElementById('pc-av').textContent;
+  document.getElementById('call-status').textContent=tp==='video'?'Video calling...':'Voice calling...';
+  var cam=document.getElementById('local-cam');
+  cam.style.display=tp==='video'?'block':'none';
+  document.getElementById('call-ui').classList.add('open');
+  if(tp==='video'&&navigator.mediaDevices){
+    navigator.mediaDevices.getUserMedia({video:true}).then(function(s){window._st=s;cam.srcObject=s}).catch(function(){});
+  }
+}
+function endCall(){
+  document.getElementById('call-ui').classList.remove('open');
+  if(window._st){window._st.getTracks().forEach(function(t){t.stop()});window._st=null}
+}
+(function(){
+  var tc=document.getElementById('t-chat');
+  if(tc){
+    var rows=tc.querySelectorAll('.noti-row');
+    if(rows[2])rows[2].onclick=function(){openProChat(L[cur].u1,'01')};
+    if(rows[3])rows[3].onclick=function(){openProChat(L[cur].u2,'02')};
+  }
+  var pc=document.getElementById('pro-chat'),ct=pc?pc.querySelector('.ctool'):null;
+  if(ct&&!document.getElementById('plus-grid')){
+    ct.insertAdjacentHTML('beforebegin','<div class="plus-grid" id="plus-grid"><label class="pitem"><div class="pcircle">🖼</div><span data-i18n="pmAlbum"></span><input type="file" accept="image/*,video/*" style="display:none" onchange="sendChatMedia(this)"></label><label class="pitem"><div class="pcircle">📷</div><span data-i18n="pmCam"></span><input type="file" accept="image/*" capture="environment" style="display:none" onchange="sendChatMedia(this)"></label><div class="pitem" onclick="sendEmoji(\'🐱\')"><div class="pcircle">🐱</div><span data-i18n="pmPet"></span></div><div class="pitem" onclick="sendEmoji(\'🎮\')"><div class="pcircle">🎮</div><span data-i18n="pmGame"></span></div><div class="pitem" onclick="sendEmoji(\'💌\')"><div class="pcircle">💌</div><span data-i18n="pmCard"></span></div><div class="pitem" onclick="sendEmoji(\'🔄\')"><div class="pcircle">🔄</div><span data-i18n="pmSwap"></span></div><div class="pitem" onclick="appendBubble(\'<div class=cbub style=align-self:flex-end>🎬 \'+L[cur].vTitle1+\'</div>\')"><div class="pcircle">▶</div><span data-i18n="pmShareV"></span></div></div>');
+    ct.insertAdjacentHTML('beforeend','<button class="cico" onclick="document.getElementById(\'plus-grid\').classList.toggle(\'open\')">⊕</button>');
+  }
+  setLang(cur);
+})();
+ </script>                                       
                                         
 
