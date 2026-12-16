@@ -465,6 +465,39 @@ function closeFullSet(){document.getElementById('full-set').classList.remove('op
 <div class="fset-body"><div class="fcard" id="lp-list"></div></div>
 </div>
 <script>
+Object.assign(L.shn,{btnDone:"ယဝ်ႉတူဝ်ႈ",siDuet:"ငဝ်းတူင်ႉႁဵတ်းၸွမ်း",siShareLink:"ၼႄၼႃႈႁိူၼ်းမိူဝ်ႈပၼ်ႇပုၼ်ႈ",siFList:"သဵၼ်ႈၸိုဝ်ႈဢၼ်တိတ်းတၢမ်း",siInboxSet:"ၶေႃႈၵႂၢမ်း လႄႈ ၵၢၼ်ပၼ်ၶၢဝ်ႇ",siAud:"ၵၢၼ်ၵုမ်းၵမ်ၽူႈပၼ်ႁႅင်း",siAds:"ပိုၼ်ၽၢဝ်ႇ",siPlay:"ၵၢၼ်ၵုမ်းၵမ်ၵၢၼ်ပိုတ်ႇတူၺ်း",siAccs:"ၵၢၼ်ၸွႆႈထႅမ်ၽူႈၸႂ်ႉတိုဝ်း",siLoc:"ၵူၼ်းၵပ်းသိုပ်ႇ လႄႈ ဢွင်ႈတီႈ",vOn:"ပိုတ်ႇဝႆႉ",vAll:"ၵူၼ်းတင်းသဵင်ႈ"});
+Object.assign(L.my,{btnDone:"ပြီးပြီ",siDuet:"တွဲဖက်ဖန်တီးမှု",siShareLink:"လင့်ခ်မျှဝေစဉ် ပရိုဖိုင်ပြမည်",siFList:"လိုက်ကြည့်သူစာရင်း",siInboxSet:"စာတိုနှင့် အသိပေးချက်",siAud:"ပရိသတ် ထိန်းချုပ်မှု",siAds:"ကြော်ငြာများ",siPlay:"ပြသမှု ထိန်းချုပ်ခြင်း",siAccs:"အထောက်အကူပြု စနစ်",siLoc:"အဆက်အသွယ်နှင့် တည်နေရာ",vOn:"ဖွင့်ထားသည်",vAll:"လူတိုင်း"});
+Object.assign(L.en,{btnDone:"Done",siDuet:"Reuse of content",siShareLink:"Profile display on share",siFList:"Following list",siInboxSet:"Inbox & notifications",siAud:"Audience controls",siAds:"Ads",siPlay:"Playback",siAccs:"Accessibility",siLoc:"Contacts and location",vOn:"On",vAll:"Everyone"});
+Object.assign(L.zh,{btnDone:"完成",siDuet:"二次创作内容",siShareLink:"分享链接时显示主页",siFList:"关注列表",siInboxSet:"收件箱与消息",siAud:"观众控制",siAds:"广告",siPlay:"播控",siAccs:"辅助功能",siLoc:"联系人和位置",vOn:"开启",vAll:"所有人"});
+Object.assign(L.th,{btnDone:"เสร็จสิ้น",siDuet:"การนำเนื้อหาไปใช้ซ้ำ",siShareLink:"แสดงโปรไฟล์เมื่อแชร์ลิงก์",siFList:"รายการกำลังติดตาม",siInboxSet:"กล่องข้อความและการแจ้งเตือน",siAud:"การควบคุมผู้ชม",siAds:"โฆษณา",siPlay:"การเล่น",siAccs:"การช่วยการเข้าถึง",siLoc:"รายชื่อผู้ติดต่อและตำแหน่ง",vOn:"เปิด",vAll:"ทุกคน"});
+let tmpLang=cur;
+function openLangPage(){tmpLang=cur;renderLp();document.getElementById('lang-page').classList.add('open')}
+function closeLangPage(){document.getElementById('lang-page').classList.remove('open')}
+function doneLangPage(){setLang(tmpLang);closeLangPage()}
+function renderLp(){document.getElementById('lp-list').innerHTML=Object.keys(LNAME).map(k=>'<div class="frow" onclick="tmpLang=\''+k+'\';renderLp()"><span>'+LNAME[k]+'</span><span class="radio" style="'+(tmpLang===k?'border-color:var(--pink);background:var(--pink)':'')+'"></span></div>').join('')}
+(function(){
+  const cards=document.querySelectorAll('#full-set .fcard');
+  if(cards[3]&&!document.getElementById('more-int')){
+    cards[3].insertAdjacentHTML('beforeend','<div id="more-int"><div class="frow"><span>▶</span><span data-i18n="siDuet"></span><span class="rval">›</span></div><div class="frow"><span>🔗</span><span data-i18n="siShareLink"></span><span class="rval" data-i18n="vOn"></span></div><div class="frow"><span>👥</span><span data-i18n="siFList"></span><span class="rval" data-i18n="vAll"></span></div></div>');
+  }
+  if(cards[4]&&!document.getElementById('more-disp')){
+    cards[4].insertAdjacentHTML('beforeend','<div id="more-disp"><div class="frow"><span>✉</span><span data-i18n="siInboxSet"></span><span class="rval">›</span></div><div class="frow"><span>🕒</span><span data-i18n="mActivity"></span><span class="rval">›</span></div><div class="frow"><span>👥</span><span data-i18n="siAud"></span><span class="rval">›</span></div><div class="frow"><span>📣</span><span data-i18n="siAds"></span><span class="rval">›</span></div><div class="frow"><span>▶</span><span data-i18n="siPlay"></span><span class="rval">›</span></div><div class="frow"><span>♿</span><span data-i18n="siAccs"></span><span class="rval">›</span></div><div class="frow"><span>📍</span><span data-i18n="siLoc"></span><span class="rval">›</span></div></div>');
+  }
+  const row=document.getElementById('fset-lang-val');
+  if(row&&row.parentElement)row.parentElement.onclick=openLangPage;
+  setLang(cur);
+})();
+              </script>
+  <style>#lang-page{position:fixed;inset:0;background:#0f1419;z-index:1200;display:none;flex-direction:column;max-width:480px;margin:0 auto}#lang-page.open{display:flex}</style>
+<div id="lang-page">
+<div class="fset-top" style="justify-content:space-between">
+<button onclick="closeLangPage()" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer" data-i18n="btnBack"></button>
+<span data-i18n="setLangTitle"></span>
+<button onclick="doneLangPage()" style="background:none;border:none;color:var(--gold);font-size:14px;font-weight:800;cursor:pointer" data-i18n="btnDone"></button>
+</div>
+<div class="fset-body"><div class="fcard" id="lp-list"></div></div>
+</div>
+<script>
 Object.assign(L.shn,{btnDone:"ယဝ်ႉတူဝ်ႈ"});Object.assign(L.my,{btnDone:"ပြီးပြီ"});Object.assign(L.en,{btnDone:"Done"});Object.assign(L.zh,{btnDone:"完成"});Object.assign(L.th,{btnDone:"เสร็จสิ้น"});
 let tmpLang=cur;
 function openLangPage(){tmpLang=cur;renderLp();document.getElementById('lang-page').classList.add('open')}
