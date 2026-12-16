@@ -305,5 +305,37 @@ function doSearch(q){const box=document.getElementById('search-res');const items
 const oldPub=pub;pub=function(){const t=document.getElementById('ntitle').value.trim();window.myPosts=window.myPosts||[];window.myPosts.unshift({t:t||'Post',u:pickedUrl,tp:pickedType});oldPub();renderGrid('pub')};renderGrid('pub');
 setLang('shn');
 </script>
+ <style>.bnav{position:fixed!important;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:999!important;background:#000!important}.studio-card{background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid var(--gold);border-radius:12px;padding:12px;margin:10px 0;text-align:left}</style>
+<div class="drawer" id="share-drawer" style="height:42%">
+<div class="dhead"><span data-i18n="btnShare"></span><button onclick="this.closest('.drawer').classList.remove('open')" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div>
+<div style="display:flex;justify-content:space-around;padding:22px 0;text-align:center">
+<div onclick="copyLink(this)" style="cursor:pointer"><div class="av" style="margin:0 auto 6px">🔗</div><span style="font-size:12px" data-i18n="copyUrl"></span></div>
+<div onclick="this.closest('.drawer').classList.remove('open')" style="cursor:pointer"><div class="av" style="margin:0 auto 6px">💬</div><span style="font-size:12px" data-i18n="navChat"></span></div>
+<div onclick="this.closest('.drawer').classList.remove('open')" style="cursor:pointer"><div class="av" style="margin:0 auto 6px">⬇</div><span style="font-size:12px" data-i18n="saveLocal"></span></div>
+</div>
+</div>
+<script>
+Object.assign(L.shn,{copyUrl:"ၵူၺ်းဢဝ်လိင်ႉ",saveLocal:"သိမ်းဝႆႉ",studioTitle:"ႁူင်းၵၢၼ်ၽူႈႁဵတ်းဢွၵ်ႇ",studioStat:"ၽူႈၶဝ်ႈတူၺ်းၼႂ်း 7 ဝၼ်း - 3.8K",setNotif:"ၵၢၼ်ပၼ်ၶၢဝ်ႇ",setData:"ပၼ်ႇၸႂ်ႉၶေႃႈမူၼ်းဢေႇ",setHelp:"သုၼ်ၸွႆႈထႅမ်",setPolicy:"ပၵ်းပိူင် လႄႈ လွင်ႈလပ်ႉ"});
+Object.assign(L.my,{copyUrl:"လင့်ခ်ကူးယူမည်",saveLocal:"သိမ်းဆည်းမည်",studioTitle:"ဖန်တီးသူ စတူဒီယို",studioStat:"၇ ရက်အတွင်း ကြည့်ရှုမှု - 3.8K",setNotif:"အသိပေးချက်များ",setData:"ဒေတာချွေတာရေးစနစ်",setHelp:"အကူအညီဌာန",setPolicy:"စည်းကမ်းနှင့် ကိုယ်ရေးလုံခြုံမှု"});
+Object.assign(L.en,{copyUrl:"Copy link",saveLocal:"Save video",studioTitle:"Creator Studio",studioStat:"7-day video views: 3.8K",setNotif:"Push notifications",setData:"Data Saver",setHelp:"Help Center",setPolicy:"Terms and Policies"});
+Object.assign(L.zh,{copyUrl:"复制链接",saveLocal:"保存本地",studioTitle:"创作者服务中心",studioStat:"近7天作品播放量：3.8K",setNotif:"消息推送通知",setData:"省流模式",setHelp:"帮助中心",setPolicy:"条款与隐私政策"});
+Object.assign(L.th,{copyUrl:"คัดลอกลิงก์",saveLocal:"บันทึกวิดีโอ",studioStat:"ยอดเข้าชม 7 วัน: 3.8K",studioTitle:"สตูดิโอผู้สร้าง",setNotif:"การแจ้งเตือน",setData:"โหมดประหยัดข้อมูล",setHelp:"ศูนย์ช่วยเหลือ",setPolicy:"ข้อกำหนดและนโยบาย"});
+function share(){document.getElementById('share-drawer').classList.add('open')}
+function copyLink(el){if(navigator.clipboard)navigator.clipboard.writeText(window.location.href);el.querySelector('span').textContent='✓'}
+(function(){
+  const me=document.getElementById('t-me');
+  if(me&&!document.getElementById('studio-box')){
+    const ptabs=me.querySelector('.ptabs');
+    if(ptabs)ptabs.insertAdjacentHTML('beforebegin','<div class="studio-card" id="studio-box"><div style="font-weight:800;color:var(--gold);font-size:13px" data-i18n="studioTitle"></div><div style="font-size:12px;color:var(--muted);margin-top:4px" data-i18n="studioStat"></div></div>');
+  }
+  const sd=document.getElementById('set-drawer');
+  if(sd&&!document.getElementById('extra-set')){
+    const btn=sd.querySelector('.btn2');
+    if(btn)btn.insertAdjacentHTML('beforebegin','<div id="extra-set"><div class="srow"><span data-i18n="setNotif"></span><input type="checkbox" checked></div><div class="srow"><span data-i18n="setData"></span><input type="checkbox"></div><div class="srow"><span data-i18n="setHelp"></span><span style="color:var(--muted)">›</span></div><div class="srow"><span data-i18n="setPolicy"></span><span style="color:var(--muted)">›</span></div></div>');
+  }
+  setLang(cur);
+})();
+</script> 
 </body>
 </html>
+
