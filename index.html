@@ -960,3 +960,43 @@ function bxToggle(){var d=document.getElementById('bx-drawer');if(d)d.style.disp
 function bxPick(html){bxAdd(html);bxToggle();}
 function bxPickEmo(e){bxEmo(e);bxToggle();}
   </script>
+  <style>.wx-grid{display:none;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 12px;background:#161b22;border-top:1px solid #263241;text-align:center}.wx-grid.open{display:grid}.wx-card{width:54px;height:54px;border-radius:14px;background:#1f2630;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px;cursor:pointer}.wx-lbl{font-size:11px;color:#94a3b8}</style>
+<script>
+L.shn.wAlb="ၶႅပ်းႁၢင်ႈ";L.shn.wCam="ထၢႆႇႁၢင်ႈ";L.shn.wVid="ႁွင်ႉငဝ်းတူင်ႉ";L.shn.wVoc="ႁွင်ႉသဵင်";
+L.my.wAlb="ဓာတ်ပုံ";L.my.wCam="ရိုက်ကူးမည်";L.my.wVid="ဗီဒီယိုခေါ်";L.my.wVoc="အသံခေါ်";
+L.en.wAlb="Album";L.en.wCam="Camera";L.en.wVid="Video Call";L.en.wVoc="Voice Call";
+L.zh.wAlb="相册";L.zh.wCam="拍摄";L.zh.wVid="视频通话";L.zh.wVoc="语音通话";
+L.th.wAlb="อัลบั้ม";L.th.wCam="ถ่ายภาพ";L.th.wVid="วิดีโอคอล";L.th.wVoc="โทรด้วยเสียง";
+var sfB='<svg style="width:30px;height:20px;border-radius:2px" viewBox="0 0 3 2"><rect width="3" height="2" fill="#dc2626"/><rect width="3" height="1.33" fill="#15803d"/><rect width="3" height=".67" fill="#facc15"/><circle cx="1.5" cy="1" r=".5" fill="#fff"/></svg>';
+var sfM='<svg style="width:40px;height:27px;border-radius:3px" viewBox="0 0 3 2"><rect width="3" height="2" fill="#dc2626"/><rect width="3" height="1.33" fill="#15803d"/><rect width="3" height=".67" fill="#facc15"/><circle cx="1.5" cy="1" r=".5" fill="#fff"/></svg>';
+openBox=function(idx){
+var tc=document.getElementById('t-chat');
+var nm=idx===0?L[cur].u1:L[cur].u2;
+var h='<div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #263241">';
+h+='<button class="back" onclick="showList()">‹</button><b>'+nm+'</b><span>•••</span></div>';
+h+='<div id="bx-m" style="flex:1;overflow-y:auto;padding:10px 0;display:flex;flex-direction:column;gap:8px">';
+h+='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div></div>';
+h+='<div id="wx-emo" style="display:none;flex-wrap:wrap;gap:12px;padding:12px;background:#161b22;border-top:1px solid #263241;font-size:24px;align-items:center">';
+h+='<span onclick="wxSendFlag()">'+sfB+'</span>';
+h+='<span onclick="wxEmo(\'🇲🇲\')">🇲🇲</span><span onclick="wxEmo(\'🇨🇳\')">🇨🇳</span><span onclick="wxEmo(\'🇹🇭\')">🇹🇭</span>';
+h+='<span onclick="wxEmo(\'🇬🇧\')">🇬🇧</span><span onclick="wxEmo(\'🇺🇸\')">🇺🇸</span><span onclick="wxEmo(\'❤️\')">❤️</span>';
+h+='<span onclick="wxEmo(\'👍\')">👍</span><span onclick="wxEmo(\'😂\')">😂</span><span onclick="wxEmo(\'😊\')">😊</span></div>';
+h+='<div class="wx-grid" id="wx-plus">';
+h+='<label><div class="wx-card">🖼</div><div class="wx-lbl">'+L[cur].wAlb+'</div><input type="file" accept="image/*,video/*" style="display:none" onchange="bxFile(this);wxClose()"></label>';
+h+='<label><div class="wx-card">📷</div><div class="wx-lbl">'+L[cur].wCam+'</div><input type="file" accept="image/*" capture="environment" style="display:none" onchange="bxFile(this);wxClose()"></label>';
+h+='<div onclick="bxCall(1)"><div class="wx-card">📹</div><div class="wx-lbl">'+L[cur].wVid+'</div></div>';
+h+='<div onclick="bxCall(0)"><div class="wx-card">📞</div><div class="wx-lbl">'+L[cur].wVoc+'</div></div></div>';
+h+='<div class="cbar" style="align-items:center">';
+h+='<button onclick="bxAdd(\'<div style=align-self:flex-end;background:#22c55e;color:#000;padding:7px 14px;border-radius:8px;font-weight:700>3&quot; ıllı</div>\')" style="background:none;border:none;font-size:20px">🔊</button>';
+h+='<input type="text" id="bx-i" oninput="wxBtn()" placeholder="'+L[cur].phMsg+'">';
+h+='<button onclick="wxTab(\'wx-emo\')" style="background:none;border:none;font-size:22px">😊</button>';
+h+='<button id="wx-act" onclick="wxAct()" style="background:none;border:none;color:#fff;font-size:24px;font-weight:700;padding:0 6px">⊕</button></div>';
+tc.innerHTML=h;
+};
+function wxClose(){document.getElementById('wx-emo').style.display='none';document.getElementById('wx-plus').classList.remove('open');}
+function wxTab(id){var e=document.getElementById('wx-emo'),p=document.getElementById('wx-plus');if(id==='wx-emo'){p.classList.remove('open');e.style.display=e.style.display==='flex'?'none':'flex';}else{e.style.display='none';p.classList.toggle('open');}}
+function wxBtn(){var v=document.getElementById('bx-i').value.trim(),b=document.getElementById('wx-act');if(v){b.textContent=L[cur].btnSend;b.style.cssText='background:#22c55e;color:#000;font-size:13px;padding:7px 12px;border-radius:6px;border:none;font-weight:700';}else{b.textContent='⊕';b.style.cssText='background:none;border:none;color:#fff;font-size:24px;font-weight:700;padding:0 6px';}}
+function wxAct(){var v=document.getElementById('bx-i').value.trim();if(v){bxTxt();wxBtn();}else{wxTab('wx-plus');}}
+function wxEmo(e){bxEmo(e);wxClose();}
+function wxSendFlag(){bxAdd('<div style="align-self:flex-end">'+sfM+'</div>');wxClose();}
+</script>
