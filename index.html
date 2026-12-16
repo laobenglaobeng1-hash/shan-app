@@ -1047,3 +1047,25 @@ if(window._bxs){window._bxs.getTracks().forEach(function(t){t.stop()});window._b
 openBox(_curIdx);
 }
   </script>
+  <script>
+L.shn.setId="လႅၵ်ႈလၢႆႈ @ID ၸဝ်ႈၵဝ်ႇ";L.my.setId="သင့် @ID ပြောင်းရန်";
+L.en.setId="Edit @ID";L.zh.setId="设置专属 @ID";L.th.setId="แก้ไข @ID";
+function editMyId(){
+var v=prompt('ID (e.g. @laobeng20009):','@laobeng20009');
+if(!v)return;if(!v.startsWith('@'))v='@'+v;
+document.getElementById('p-email').textContent=v;
+window._myId=v;
+}
+(function(){
+var pe=document.getElementById('p-email');
+if(pe){pe.style.cursor='pointer';pe.style.color='var(--gold)';pe.onclick=editMyId;}
+var _ds=doSearch;
+doSearch=function(q){
+_ds(q);var box=document.getElementById('search-res');
+if(q&&q.trim()){
+var tag=q.trim().startsWith('@')?q.trim():'@'+q.trim();
+box.insertAdjacentHTML('afterbegin','<div class="cbub" style="display:flex;justify-content:space-between;align-items:center"><div><b>'+tag+'</b><div style="font-size:12px;color:var(--gold)">Shan Youth ID</div></div><button class="btn1" style="width:auto;padding:6px 12px" onclick="bnav(\'chat\',document.querySelectorAll(\'.nbtn\')[2]);openBox(0);document.querySelector(\'#t-chat b\').textContent=\''+tag+'\'">+ '+L[cur].navChat+'</button></div>');
+}
+};
+})();
+  </script>
