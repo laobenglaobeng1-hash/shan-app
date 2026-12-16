@@ -785,3 +785,7 @@ function v2EndCall(){document.getElementById('call-v2').style.display='none';if(
 document.addEventListener('click',function(e){var r=e.target.closest('#t-chat .noti-row');if(r){var b=r.querySelector('b');if(b)openProChat(b.textContent,r.querySelector('.av')?.textContent||'01')}});
 setLang(cur);
 </script>
+  <style>#pro-chat,#call-ui,#full-set,#lang-page,#music-page,#user-page,#acc-page,#acc-info-page{pointer-events:none}#pro-chat.open,#call-ui.open,#full-set.open,#lang-page.open,#music-page.open,#user-page.open,#acc-page.open,#acc-info-page.open{pointer-events:auto}#t-chat .noti-row{position:relative;z-index:50;cursor:pointer}</style>
+<script>
+document.querySelectorAll('#t-chat .noti-row').forEach(function(r,idx){if(idx>=2)r.onclick=function(){openProChat(idx===2?L[cur].u1:L[cur].u2,idx===2?'01':'02')}});
+</script>
