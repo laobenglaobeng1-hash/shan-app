@@ -794,3 +794,70 @@ document.querySelectorAll('#t-chat .noti-row').forEach(function(r,idx){if(idx>=2
 function goChat(n,c){document.getElementById('cv2-name').textContent=n;document.getElementById('cv2-av').textContent=c;document.getElementById('cv2-msgs').innerHTML='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div>';document.getElementById('chat-v2').style.display='flex'}
 document.querySelectorAll('#t-chat .noti-row').forEach(function(r,i){if(i>=2){r.style.cursor='pointer';r.addEventListener('click',function(){goChat(i===2?L[cur].u1:L[cur].u2,i===2?'01':'02')});r.addEventListener('touchend',function(e){e.preventDefault();goChat(i===2?L[cur].u1:L[cur].u2,i===2?'01':'02')})}});
   </script>
+  <script>
+function showList(){
+  var tc=document.getElementById('t-chat');
+  if(!tc)return;
+  tc.innerHTML='<h2 class="ftitle">'+L[cur].navChat+'</h2>'
+  +'<div class="cbub" style="margin-bottom:10px;cursor:pointer"'
+  +' onclick="openBox(0)"><b>'+L[cur].u1+'</b>'
+  +'<div style="font-size:12px;color:var(--muted)">'
+  +L[cur].chatPreview1+'</div></div>'
+  +'<div class="cbub" style="cursor:pointer"'
+  +' onclick="openBox(1)"><b>'+L[cur].u2+'</b>'
+  +'<div style="font-size:12px;color:var(--muted)">'
+  +L[cur].vTitle2+'</div></div>';
+}
+function openBox(idx){
+  var tc=document.getElementById('t-chat');
+  var nm=idx===0?L[cur].u1:L[cur].u2;
+  tc.innerHTML='<div style="display:flex;align-items:center;'
+  +'gap:10px;padding-bottom:10px;border-bottom:1px solid #333">'
+  +'<button class="back" onclick="showList()">←</button>'
+  +'<b>'+nm+'</b></div>'
+  +'<div id="bx-m" style="flex:1;overflow-y:auto;padding:10px 0;'
+  +'display:flex;flex-direction:column;gap:8px">'
+  +'<div class="cbub" style="align-self:flex-start">'
+  +L[cur].chatPreview1+'</div></div>'
+  +'<div style="display:flex;gap:12px;padding:6px 0;font-size:22px">'
+  +'<span onclick="bxEmo(\'👋\')">👋</span>'
+  +'<span onclick="bxEmo(\'❤️\')">❤️</span>'
+  +'<span onclick="bxEmo(\'😂\')">😂</span>'
+  +'<span onclick="bxEmo(\'🔥\')">🔥</span>'
+  +'<span onclick="bxEmo(\'👍\')">👍</span></div>'
+  +'<div class="cbar">'
+  +'<label style="font-size:22px;padding:4px;cursor:pointer">📷'
+  +'<input type="file" accept="image/*,video/*" '
+  +'style="display:none" onchange="bxFile(this)"></label>'
+  +'<input type="text" id="bx-i" placeholder="'+L[cur].phMsg+'">'
+  +'<button class="btn1" style="width:auto;padding:8px 14px" '
+  +'onclick="bxTxt()">'+L[cur].btnSend+'</button></div>';
+}
+function bxAdd(h){
+  var b=document.getElementById('bx-m');
+  if(b){b.insertAdjacentHTML('beforeend',h);b.scrollTop=b.scrollHeight;}
+}
+function bxTxt(){
+  var i=document.getElementById('bx-i');
+  if(!i||!i.value.trim())return;
+  bxAdd('<div class="cbub" style="align-self:flex-end;'
+  +'border:1px solid var(--gold)">'+i.value.trim()+'</div>');
+  i.value='';
+}
+function bxEmo(e){
+  bxAdd('<div style="align-self:flex-end;font-size:32px">'+e+'</div>');
+}
+function bxFile(inp){
+  var f=inp.files[0];if(!f)return;
+  var u=URL.createObjectURL(f);
+  var h=f.type.startsWith('video')
+  ?'<video src="'+u+'" controls style="max-width:180px;'
+  +'border-radius:10px;align-self:flex-end"></video>'
+  :'<img src="'+u+'" style="max-width:180px;'
+  +'border-radius:10px;align-self:flex-end">';
+  bxAdd(h);
+}
+var _sl=setLang;
+setLang=function(l){_sl(l);showList();};
+showList();
+  </script>
