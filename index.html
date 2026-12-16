@@ -552,6 +552,15 @@ function renderLp(){document.getElementById('lp-list').innerHTML=Object.keys(LNA
   setLang(cur);
 })();
 </script>
+  <style>.tt-search-btn{position:absolute;top:12px;right:16px;z-index:60;background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:4px}</style>
+<script>
+(function(){
+  const home=document.getElementById('t-home');
+  if(home&&!document.getElementById('home-search-ico')){
+    home.insertAdjacentHTML('afterbegin','<button class="tt-search-btn" id="home-search-ico" onclick="bnav(\'dis\',document.querySelectorAll(\'.nbtn\')[1])">🔍</button>');
+  }
+})();
+</script>
                                         
                                         
 
