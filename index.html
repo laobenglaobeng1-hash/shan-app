@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="shn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Shan Youth</title>
+<style>
+:root{--card:#1b2430;--gold:#facc15;--green:#15803d;--pink:#fe2c55;--cyan:#25f4ee;--muted:#94a3b8;--line:#263241}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Pyidaungsu","Noto Sans Shan","Noto Sans Myanmar","Noto Sans Thai",sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;display:flex;justify-content:center;height:100vh;overflow:hidden}
+.app{width:100%;max-width:480px;height:100vh;background:#000;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.lang-bar{display:flex;gap:4px;padding:8px;background:rgba(0,0,0,.92);border-bottom:1px solid rgba(255,255,255,.1);z-index:200}
+.lang-btn{flex:1;padding:5px 2px;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.06);color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lang-btn.active{background:rgba(250,204,21,.2);color:var(--gold);border-color:var(--gold)}
+.flag-emoji{font-size:16px;line-height:1}
+.shan-mini{width:21px;height:14px;border-radius:2px;display:block}
+.shan-hero{width:120px;height:80px;border-radius:8px;margin-bottom:20px;box-shadow:0 10px 30px rgba(250,204,21,.3);border:1px solid rgba(255,255,255,.2)}
+.screen{display:none;flex:1;flex-direction:column;overflow-y:auto;background:linear-gradient(180deg,#101720,#05070a);padding:20px}
+.screen.active{display:flex}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.title{font-size:26px;font-weight:800;margin-bottom:10px;color:var(--gold)}
+.sub{font-size:14px;color:var(--muted);line-height:1.5;max-width:300px;margin-bottom:36px}
+.btns{width:100%;display:flex;flex-direction:column;gap:12px}
+.btn1{width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(135deg,#facc15,#eab308);color:#000;font-size:15px;font-weight:800;cursor:pointer}
+.btn2{width:100%;padding:15px;border:1.5px solid #22c55e;border-radius:12px;background:rgba(21,128,61,.2);color:#4ade80;font-size:15px;font-weight:700;cursor:pointer}
+.nav{display:flex;align-items:center;margin-bottom:20px}
+.back{background:var(--card);border:1px solid var(--line);color:#fff;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer}
+.step{margin-left:auto;font-size:13px;color:var(--gold);font-weight:700}
+.ftitle{font-size:22px;font-weight:800;margin-bottom:8px}
+.fdesc{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+.badge{display:inline-block;background:rgba(250,204,21,.15);border:1px solid var(--gold);color:var(--gold);font-size:12px;padding:4px 10px;border-radius:6px;margin-bottom:14px;font-weight:700}
+.inp{width:100%;padding:15px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;color:#fff;font-size:15px;margin-bottom:16px;outline:none}
+.inp:focus{border-color:var(--gold)}
+.crow{display:flex;gap:10px;margin-bottom:16px}
+.crow .inp{margin-bottom:0;letter-spacing:5px;font-weight:700;text-align:center}
+.cbtn{padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:rgba(250,204,21,.15);color:var(--gold);font-weight:700;font-size:12px;cursor:pointer}
+.toast{background:rgba(21,128,61,.25);border:1px solid #22c55e;color:#86efac;padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:14px;display:none}
+.err{color:#fb7185;font-size:13px;margin-bottom:14px;display:none}
+.tt-main{display:none;flex:1;flex-direction:column;position:relative;background:#000;overflow:hidden}
+.tt-main.active{display:flex}
+.tt-tabs{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:20px;z-index:50}
+.tt-tab{background:none;border:none;color:rgba(255,255,255,.65);font-size:16px;font-weight:700;cursor:pointer;padding-bottom:4px}
+.tt-tab.active{color:#fff;border-bottom:3px solid var(--gold)}
+.tt-feed{flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+.tt-feed::-webkit-scrollbar{display:none}
+.slide{width:100%;height:100%;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px 74px}
+.bg1{background:radial-gradient(circle at 30% 25%,#854d0e,#14532d 55%,#090d16)}
+.bg2{background:radial-gradient(circle at 70% 30%,#7f1d1d,#1e3a8a 60%,#090d16)}
+.bg3{background:radial-gradient(circle at 50% 20%,#166534,#713f12 60%,#090d16)}
+.art{position:absolute;top:24%;left:50%;transform:translateX(-50%);text-align:center;width:85%;pointer-events:none}
+.disc{width:86px;height:86px;border-radius:50%;margin:0 auto 16px;border:4px solid rgba(250,204,21,.6);background:linear-gradient(135deg,#facc15,#15803d,#dc2626);display:flex;align-items:center;justify-content:center;font-size:32px;animation:spin 8s linear infinite}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.rbar{position:absolute;right:12px;bottom:84px;display:flex;flex-direction:column;align-items:center;gap:18px;z-index:20}
+.av{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#facc15,#15803d);display:flex;align-items:center;justify-content:center;font-weight:800;color:#000;font-size:14px}
+.fplus{position:absolute;bottom:-8px;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer}
+.fplus.ok{background:#22c55e}
+.act{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:#fff;cursor:pointer}
+.ico{font-size:28px}.act.liked .ico{color:var(--pink)}.cnt{font-size:12px;font-weight:600}
+.binfo{max-width:78%;z-index:10}.auth{font-size:16px;font-weight:800;margin-bottom:6px}.cap{font-size:14px;line-height:1.45;margin-bottom:8px;color:rgba(255,255,255,.92)}.mus{font-size:12px;color:var(--gold)}
+.panel{display:none;flex:1;flex-direction:column;background:#0f1419;padding:18px 18px 72px;overflow-y:auto}.panel.active{display:flex}
+.drawer{position:absolute;bottom:0;left:0;right:0;height:62%;background:#161d26;border-top-left-radius:18px;border-top-right-radius:18px;z-index:150;display:none;flex-direction:column;padding:16px;border-top:1px solid var(--line)}.drawer.open{display:flex}
+.dhead{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:700}
+.clist{flex:1;overflow-y:auto;padding:10px 0;display:flex;flex-direction:column;gap:10px}
+.cbub{background:var(--card);padding:10px 12px;border-radius:10px;font-size:13px}
+.cbar{display:flex;gap:8px;padding-top:8px}.cbar input{flex:1;padding:10px 12px;border-radius:20px;border:1px solid var(--line);background:#0b0f14;color:#fff;outline:none}
+.bnav{position:absolute;bottom:0;left:0;right:0;height:58px;background:#000;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;z-index:100}
+.nbtn{flex:1;background:none;border:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.nbtn.active{color:#fff}
+.pbtn{width:44px;height:30px;border-radius:8px;background:#fff;color:#000;font-size:20px;font-weight:900;border-left:3px solid var(--cyan);border-right:3px solid var(--pink);border-top:none;border-bottom:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="lang-bar">
+<button class="lang-btn active" onclick="setLang('shn')" id="btn-shn"><svg class="shan-mini" viewBox="0 0 300 200"><rect width="300" height="66.7" fill="#facc15"/><rect width="300" height="66.7" y="66.7" fill="#15803d"/><rect width="300" height="66.7" y="133.3" fill="#dc2626"/><circle cx="150" cy="100" r="54" fill="#fff"/></svg><span>တႆး</span></button>
+<button class="lang-btn" onclick="setLang('my')" id="btn-my"><span class="flag-emoji">🇲🇲</span><span>မြန်မာ</span></button>
+<button class="lang-btn" onclick="setLang('en')" id="btn-en"><span class="flag-emoji">🇬🇧</span><span>English</span></button>
+<button class="lang-btn" onclick="setLang('zh')" id="btn-zh"><span class="flag-emoji">🇨🇳</span><span>中文</span></button>
+<button class="lang-btn" onclick="setLang('th')" id="btn-th"><span class="flag-emoji">🇹🇭</span><span>ไทย</span></button>
+</div><div class="screen active" id="s-welcome">
+<div class="hero">
+<svg class="shan-hero" viewBox="0 0 300 200"><rect width="300" height="66.7" fill="#facc15"/><rect width="300" height="66.7" y="66.7" fill="#15803d"/><rect width="300" height="66.7" y="133.3" fill="#dc2626"/><circle cx="150" cy="100" r="54" fill="#fff"/></svg>
+<h1 class="title" data-i18n="appName"></h1>
+<p class="sub" data-i18n="appTagline"></p>
+</div>
+<div class="btns">
+<button class="btn1" onclick="go('s-login')" data-i18n="btnHaveAccount"></button>
+<button class="btn2" onclick="startReg()" data-i18n="btnNoAccount"></button>
+</div>
+</div>
+<div class="screen" id="s-login">
+<div class="nav"><button class="back" onclick="go('s-welcome')" data-i18n="btnBack"></button></div>
+<h2 class="ftitle" data-i18n="loginTitle"></h2>
+<div class="badge">🇲🇲 Gmail (@gmail.com)</div>
+<p class="fdesc" data-i18n="loginDesc"></p>
+<input type="email" class="inp" id="l-email" data-i18n-ph="phEmail">
+<input type="password" class="inp" id="l-pass" data-i18n-ph="phPass">
+<div class="err" id="l-err"></div>
+<button class="btn1" onclick="doLogin()" data-i18n="btnLoginSubmit"></button>
+</div>
+<div class="screen" id="s-r1">
+<div class="nav"><button class="back" onclick="go('s-welcome')" data-i18n="btnBack"></button><span class="step">1 / 3</span></div>
+<h2 class="ftitle" data-i18n="reg1Title"></h2>
+<div class="badge">🇲🇲 @gmail.com</div>
+<p class="fdesc" data-i18n="reg1Desc"></p>
+<input type="email" class="inp" id="r-email" data-i18n-ph="phEmail">
+<div class="err" id="r1-err"></div>
+<button class="btn1" onclick="step1()" data-i18n="btnNext"></button>
+</div>
+<div class="screen" id="s-r2">
+<div class="nav"><button class="back" onclick="go('s-r1')" data-i18n="btnBack"></button><span class="step">2 / 3</span></div>
+<h2 class="ftitle" data-i18n="reg2Title"></h2>
+<p class="fdesc" data-i18n="reg2Desc"></p>
+<input type="password" class="inp" id="r-pass" data-i18n-ph="phSetPass">
+<div class="err" id="r2-err"></div>
+<button class="btn1" onclick="step2()" data-i18n="btnNext"></button>
+</div>
+<div class="screen" id="s-r3">
+<div class="nav"><button class="back" onclick="go('s-r2')" data-i18n="btnBack"></button><span class="step">3 / 3</span></div>
+<h2 class="ftitle" data-i18n="reg3Title"></h2>
+<p class="fdesc" data-i18n="reg3Desc"></p>
+<div class="toast" id="toast"></div>
+<div class="crow"><input type="text" maxlength="6" class="inp" id="r-code" data-i18n-ph="phCode"><button class="cbtn" onclick="sendCode()" data-i18n="btnResend"></button></div>
+<div class="err" id="r3-err"></div>
+<button class="btn1" onclick="finishReg()" data-i18n="btnFinishReg"></button>
+</div><div class="tt-main" id="s-main">
+<div id="t-home" style="display:flex;flex:1;flex-direction:column;overflow:hidden">
+<div class="tt-tabs">
+<button class="tt-tab" onclick="topTab(this)" data-i18n="tabFollowing"></button>
+<button class="tt-tab active" onclick="topTab(this)" data-i18n="tabForYou"></button>
+</div>
+<div class="tt-feed" id="feed">
+<div class="slide bg1">
+<div class="art"><div class="disc">♪</div><div style="font-size:18px;font-weight:800;color:var(--gold)" data-i18n="vTitle1"></div></div>
+<div class="rbar">
+<div class="av">01<button class="fplus" onclick="follow(this)">+</button></div>
+<button class="act" onclick="heart(this)"><span class="ico">♥</span><span class="cnt">1.2K</span></button>
+<button class="act" onclick="openCmt()"><span class="ico">💬</span><span class="cnt">86</span></button>
+<button class="act" onclick="share()"><span class="ico">↗</span><span class="cnt" data-i18n="btnShare"></span></button>
+</div>
+<div class="binfo"><div class="auth" data-i18n="u1"></div><div class="cap" data-i18n="p1"></div><div class="mus">♫ <span data-i18n="m1"></span></div></div>
+</div>
+<div class="slide bg2">
+<div class="art"><div class="disc">★</div><div style="font-size:18px;font-weight:800;color:var(--gold)" data-i18n="vTitle2"></div></div>
+<div class="rbar">
+<div class="av">02<button class="fplus" onclick="follow(this)">+</button></div>
+<button class="act" onclick="heart(this)"><span class="ico">♥</span><span class="cnt">845</span></button>
+<button class="act" onclick="openCmt()"><span class="ico">💬</span><span class="cnt">42</span></button>
+<button class="act" onclick="share()"><span class="ico">↗</span><span class="cnt" data-i18n="btnShare"></span></button>
+</div>
+<div class="binfo"><div class="auth" data-i18n="u2"></div><div class="cap" data-i18n="p2"></div><div class="mus">♫ <span data-i18n="m2"></span></div></div>
+</div>
+</div>
+</div>
+<div class="panel" id="t-post">
+<h2 class="ftitle" data-i18n="postTitle"></h2>
+<p class="fdesc" data-i18n="postDesc"></p>
+<input type="text" class="inp" id="ntitle" data-i18n-ph="phPTitle">
+<textarea class="inp" id="ntext" rows="4" data-i18n-ph="phPBody"></textarea>
+<button class="btn1" onclick="pub()" data-i18n="btnPub"></button>
+</div>
+<div class="panel" id="t-me">
+<div style="text-align:center;padding:20px 0">
+<div class="av" style="width:74px;height:74px;margin:0 auto 12px;font-size:20px">ID</div>
+<div style="font-weight:800;font-size:16px;margin-bottom:4px" id="p-email">user@gmail.com</div>
+<div style="font-size:12px;color:#4ade80;margin-bottom:18px">🇲🇲 Gmail Verified</div>
+<div style="display:flex;justify-content:center;gap:28px;margin-bottom:24px">
+<div><b>12</b><div style="font-size:12px;color:var(--muted)" data-i18n="sFollow"></div></div>
+<div><b>580</b><div style="font-size:12px;color:var(--muted)" data-i18n="sFans"></div></div>
+<div><b>2.4K</b><div style="font-size:12px;color:var(--muted)" data-i18n="sLikes"></div></div>
+</div>
+<button class="btn2" onclick="logout()" data-i18n="navLogout"></button>
+</div>
+</div>
+<div class="drawer" id="drawer">
+<div class="dhead"><span data-i18n="dCmt"></span><button onclick="closeCmt()" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div>
+<div class="clist" id="clist"><div class="cbub"><b style="color:var(--gold)">@ShanYouth</b>: <span data-i18n="sCmt"></span></div></div>
+<div class="cbar"><input type="text" id="cinput" data-i18n-ph="phCmt"><button class="btn1" style="width:auto;padding:10px 18px" onclick="addCmt()" data-i18n="btnSend"></button></div>
+</div>
+<div class="bnav">
+<button class="nbtn active" onclick="bnav('home',this)" data-i18n="navHome"></button>
+<button class="nbtn" onclick="bnav('home',this)" data-i18n="navDis"></button>
+<button class="pbtn" onclick="bnav('post',this)">+</button>
+<button class="nbtn" onclick="openCmt()" data-i18n="navChat"></button>
+<button class="nbtn" onclick="bnav('me',this)" data-i18n="navMe"></button>
+</div>
+</div>
+</div><script>
+const L={
+shn:{appName:"ၵူၼ်းၼုမ်ႇမိူင်းတႆး",appTagline:"ပလႅတ်ႉၾွမ်းၵပ်းသိုပ်ႇ လႄႈ ငဝ်းတူင်ႉၵူၼ်းၼုမ်ႇမိူင်းတႆး",btnHaveAccount:"မီးဢၶွင်ႉယဝ်ႉ ၶဝ်ႈၸႂ်ႉ",btnNoAccount:"ပႆႇမီးဢၶွင်ႉ ၸတ်းႁဵတ်းဢၶွင်ႉမႂ်ႇ",btnBack:"ပွၵ်ႈၶိုၼ်း",loginTitle:"ၶဝ်ႈၸႂ်ႉၼႂ်းဢၶွင်ႉ",loginDesc:"သႂ်ႇဢီးမေးလ် Gmail လႄႈ မၢႆလပ်ႉၸဝ်ႈၵဝ်ႇ",phEmail:"သႂ်ႇ @gmail.com ၸဝ်ႈၵဝ်ႇ",phPass:"သႂ်ႇမၢႆလပ်ႉ",btnLoginSubmit:"ၶဝ်ႈၸႂ်ႉ",reg1Title:"ၸတ်းႁဵတ်းဢၶွင်ႉမႂ်ႇ",reg1Desc:"ၸႂ်ႉလႆႈဢီးမေးလ် Gmail ၼႂ်းမိူင်းမၢၼ်ႈၵူၺ်း (@gmail.com)",btnNext:"သိုပ်ႇၵႂႃႇ",reg2Title:"တင်ႈမၢႆလပ်ႉ",reg2Desc:"သႂ်ႇမၢႆလပ်ႉ ဢၼ်မီး 6 တူဝ်ၶိုၼ်ႈၼိူဝ်",phSetPass:"တင်ႈမၢႆလပ်ႉမႂ်ႇ",reg3Title:"သႂ်ႇမၢႆလပ်ႉယိုၼ်ယၼ်",reg3Desc:"ႁဝ်းၶႃႈလႆႈသူင်ႇမၢႆလပ်ႉ 6 တူဝ် ၵႂႃႇတီႈ Gmail ၸဝ်ႈၵဝ်ႇယဝ်ႉ",phCode:"မၢႆလပ်ႉ 6 တူဝ်",btnResend:"သူင်ႇထႅင်ႈ",btnFinishReg:"ယဝ်ႉတူဝ်ႈ လႄႈ ၶဝ်ႈၸႂ်ႉ",errGmail:"ၶႅၼ်းတေႃႈသႂ်ႇဢီးမေးလ် @gmail.com ၵူၺ်း",errPass:"မၢႆလပ်ႉတေႃႈလႆႈမီး 6 တူဝ်ၶိုၼ်ႈၼိူဝ်",errCode:"မၢႆလပ်ႉယိုၼ်ယၼ်ဢမ်ႇမၢၼ်ႇမႅၼ်ႈ",toastCode:"မၢႆလပ်ႉယိုၼ်ယၼ် Gmail ၸဝ်ႈၵဝ်ႇ ပဵၼ် - ",tabFollowing:"တိတ်းတၢမ်း",tabForYou:"တႃႇၸဝ်ႈၵဝ်ႇ",vTitle1:"ၽဵင်းၵႂၢမ်းမႂ်ႇၵူၼ်းၼုမ်ႇမိူင်းတႆး",u1:"@ၸၢႆးလႅင်း_တူၼ်ႈတီး",p1:"မႂ်ႇသုင်ၵူၼ်းၼုမ်ႇမိူင်းတႆးႁဝ်းၶဝ် ဢဝ်ပလႅတ်ႉၾွမ်းမႂ်ႇႁဝ်းမႃးမိုတ်ႈၵၼ်ၶႃႈ",m1:"သဵင်ၽဵင်းၵႂၢမ်းတႆး - ဝဵင်းတူၼ်ႈတီး",vTitle2:"ပၢႆးပၺ်ႇၺႃႇ လႄႈ ၵၢၼ်မႄးၾူၼ်း",u2:"@ၼၢင်းမွၵ်ႇ_လႃႈသဵဝ်ႈ",p2:"မႃးႁဵၼ်းႁူႉပၢႆးၸၢင်ႈမႂ်ႇမႂ်ႇ ႁူမ်ႈၵၼ်ၼႂ်းမိူင်းတႆးႁဝ်းၶႃႈ",m2:"သဵင်ၽဵင်းၵႂၢမ်းမႂ်ႇ - ဝဵင်းလႃႈသဵဝ်ႈ",btnShare:"ပၼ်ႇပုၼ်ႈ",postTitle:"တၢင်ႇၶေႃႈၵႂၢမ်း လႄႈ ငဝ်းတူင်ႉမႂ်ႇ",postDesc:"တႅမ်ႈၶေႃႈၵႂၢမ်းၸဝ်ႈၵဝ်ႇ ႁႂ်ႈဢူၺ်းၵေႃႉၼႂ်းမိူင်းတႆးလႆႈႁၼ်",phPTitle:"ႁူဝ်ၶေႃႈ",phPBody:"တႅမ်ႈၶေႃႈၵႂၢမ်းတီႈၼႆႈ...",btnPub:"တၢင်ႇၶိုၼ်ႈ",sFollow:"တိတ်းတၢမ်း",sFans:"ၽူႈတိတ်းတၢမ်း",sLikes:"ထုၵ်ႇၸႂ်",dCmt:"ၶေႃႈၵႂၢမ်းတၢင်းႁၼ်",sCmt:"ၶႅမ်ႉၼႃႇၶႃႈ ၵမ်ႉထႅမ်ယူႇ!",phCmt:"တႅမ်ႈၶေႃႈၵႂၢမ်း...",btnSend:"သူင်ႇ",navHome:"ၼႃႈႁိူၼ်း",navDis:"ၶူၼ်ႉႁႃ",navChat:"ၶေႃႈၵႂၢမ်း",navMe:"ၶႃႈ",navLogout:"ဢွၵ်ႇဢၶွင်ႉ"},my:{appName:"ရှမ်းပြည်လူငယ်ကွန်ရက်",appTagline:"ရှမ်းပြည်နယ်လူငယ်များ၏ ဗီဒီယိုနှင့် လူမှုကွန်ရက်",btnHaveAccount:"အကောင့်ရှိပြီးသား ဝင်ရောက်မည်",btnNoAccount:"အကောင့်မရှိသေးပါ အကောင့်သစ်ဖွင့်မည်",btnBack:"နောက်သို့",loginTitle:"အကောင့်ဝင်ရောက်ရန်",loginDesc:"သင်၏ Gmail နှင့် စကားဝှက်ကို ထည့်သွင်းပါ",phEmail:"သင်၏ @gmail.com ထည့်ပါ",phPass:"စကားဝှက် ထည့်ပါ",btnLoginSubmit:"ဝင်ရောက်မည်",reg1Title:"အကောင့်အသစ် ဖွင့်လှစ်ရန်",reg1Desc:"မြန်မာနိုင်ငံသုံး Gmail အကောင့်ဖြင့်သာ စာရင်းသွင်းနိုင်ပါသည် (@gmail.com)",btnNext:"ရှေ့ဆက်မည်",reg2Title:"စကားဝှက် သတ်မှတ်ပါ",reg2Desc:"အနည်းဆုံး စာလုံး ၆ လုံးပါဝင်သော စကားဝှက်ထည့်ပါ",phSetPass:"စကားဝှက်အသစ် ထည့်ပါ",reg3Title:"အတည်ပြုကုဒ် ထည့်သွင်းပါ",reg3Desc:"သင်၏ Gmail သို့ ဂဏန်း ၆ လုံးပါ ကုဒ်ပေးပို့လိုက်ပါပြီ",phCode:"ဂဏန်း ၆ လုံး ကုဒ်",btnResend:"ပြန်ပို့မည်",btnFinishReg:"အတည်ပြုပြီး ဝင်ရောက်မည်",errGmail:"ကျေးဇူးပြု၍ @gmail.com လိပ်စာကိုသာ ထည့်သွင်းပါ",errPass:"စကားဝှက်သည် အနည်းဆုံး ၆ လုံး ရှိရပါမည်",errCode:"အတည်ပြုကုဒ် မှားယွင်းနေပါသည်",toastCode:"သင်၏ Gmail အတည်ပြုကုဒ်မှာ - ",tabFollowing:"နောက်လိုက်",tabForYou:"သင့်အတွက်",vTitle1:"ရှမ်းပြည်နယ် လူငယ်တေးဂီတ",u1:"@စိုင်းလင်း_တောင်ကြီး",p1:"မင်္ဂလာပါ ရှမ်းပြည်နယ်မှ လူငယ်များအားလုံး အတူတကွ ချိတ်ဆက်ကြပါစို့",m1:"မူရင်းတေးသံ - တောင်ကြီးမြို့",vTitle2:"နည်းပညာနှင့် ဖုန်းပြုပြင်ခြင်း",u2:"@နန်းမောက်_လားရှိုး",p2:"အသက်မွေးဝမ်းကျောင်း နည်းပညာများကို အတူတကွ လေ့လာကြမယ်",m2:"မူရင်းတေးသံ - လားရှိုးမြို့",btnShare:"မျှဝေမည်",postTitle:"ပို့စ်အသစ် တင်ရန်",postDesc:"သင်၏ အကြောင်းအရာများကို မျှဝေလိုက်ပါ",phPTitle:"ခေါင်းစဉ် ထည့်ပါ",phPBody:"စာသားရေးသားပါ...",btnPub:"တင်မည်",sFollow:"လိုက်ကြည့်သူ",sFans:"နောက်လိုက်များ",sLikes:"နှစ်သက်မှု",dCmt:"မှတ်ချက်များ",sCmt:"အရမ်းကောင်းပါတယ် အားပေးနေပါတယ်",phCmt:"မှတ်ချက်ရေးပါ...",btnSend:"ပို့မည်",navHome:"ပင်မ",navDis:"ရှာဖွေရန်",navChat:"စာတို",navMe:"ကျွန်ုပ်",navLogout:"ထွက်မည်"},en:{appName:"Shan Youth",appTagline:"Short video and social platform for youth in Shan State",btnHaveAccount:"Already have an account? Log in",btnNoAccount:"No account yet? Sign up",btnBack:"Back",loginTitle:"Log in to your account",loginDesc:"Enter your registered Gmail address and password",phEmail:"Enter your @gmail.com",phPass:"Enter your password",btnLoginSubmit:"Log In",reg1Title:"Create a new account",reg1Desc:"Registration supports Myanmar Gmail accounts only (@gmail.com)",btnNext:"Next",reg2Title:"Create a password",reg2Desc:"Enter a password with at least 6 characters",phSetPass:"Set your password",reg3Title:"Enter verification code",reg3Desc:"We have sent a 6-digit verification code to your Gmail",phCode:"6-digit code",btnResend:"Resend",btnFinishReg:"Complete Registration",errGmail:"Only @gmail.com addresses are supported",errPass:"Password must be at least 6 characters",errCode:"Incorrect verification code",toastCode:"Your Gmail verification code is: ",tabFollowing:"Following",tabForYou:"For You",vTitle1:"Shan State Youth Vibes",u1:"@SaiLeng_Taunggyi",p1:"Welcome to our Shan youth short-video community! Connect with friends across Shan State.",m1:"Original Sound - Taunggyi",vTitle2:"Tech & Mobile Repair Skills",u2:"@NangMawk_Lashio",p2:"Sharing daily life, repair skills, and future plans together!",m2:"Original Sound - Lashio",btnShare:"Share",postTitle:"Create New Post",postDesc:"Share your update to the feed",phPTitle:"Enter title",phPBody:"Write something...",btnPub:"Post",sFollow:"Following",sFans:"Followers",sLikes:"Likes",dCmt:"Comments",sCmt:"Awesome app! Keep going!",phCmt:"Add a comment...",btnSend:"Send",navHome:"Home",navDis:"Discover",navChat:"Inbox",navMe:"Profile",navLogout:"Log out"},zh:{appName:"掸邦青年圈",appTagline:"专为掸邦年轻人打造的短视频与社交平台",btnHaveAccount:"已有账号 点击登录",btnNoAccount:"没有账号 立即注册",btnBack:"返回",loginTitle:"登录账号",loginDesc:"请输入您绑定的谷歌邮箱和密码",phEmail:"请输入 @gmail.com 邮箱",phPass:"请输入密码",btnLoginSubmit:"立即登录",reg1Title:"创建新账号",reg1Desc:"当前仅支持缅甸通用谷歌邮箱注册（必须以 @gmail.com 结尾）",btnNext:"下一步",reg2Title:"设置登录密码",reg2Desc:"请设置至少六位数的安全密码",phSetPass:"请输入六位以上密码",reg3Title:"输入邮箱验证码",reg3Desc:"验证码已发送至您的谷歌邮箱，请查收并填写",phCode:"六位验证码",btnResend:"重新发送",btnFinishReg:"完成注册并进入",errGmail:"仅支持以 @gmail.com 结尾的谷歌邮箱",errPass:"密码长度不能少于六位",errCode:"验证码输入错误，请核对",toastCode:"模拟收到谷歌邮箱验证码：",tabFollowing:"关注",tabForYou:"推荐",vTitle1:"掸邦青年音乐与日常",u1:"@岩温_东枝",p1:"大家好，欢迎来到掸邦青年专属短视频社区，一起分享生活与梦想！",m1:"掸邦青年原声 - 东枝",vTitle2:"技术学习与同城互助",u2:"@玉香_腊戌",p2:"每天进步一点点，欢迎来自掸邦各地的朋友一起交流学习！",m2:"掸邦青年原声 - 腊戌",btnShare:"分享",postTitle:"发布新动态",postDesc:"发布一条作品到推荐信息流",phPTitle:"输入标题",phPBody:"写下你想分享的内容...",btnPub:"立即发布",sFollow:"关注",sFans:"粉丝",sLikes:"获赞",dCmt:"全部评论",sCmt:"界面太顺滑了，支持掸邦自己的软件！",phCmt:"说点什么...",btnSend:"发送",navHome:"首页",navDis:"发现",navChat:"消息",navMe:"我",navLogout:"退出登录"},th:{appName:"วัยรุ่นรัฐฉาน",appTagline:"แพลตฟอร์มวิดีโอสั้นและโซเชียลสำหรับคนรุ่นใหม่ในรัฐฉาน",btnHaveAccount:"มีบัญชีแล้ว เข้าสู่ระบบ",btnNoAccount:"ยังไม่มีบัญชี สมัครสมาชิก",btnBack:"ย้อนกลับ",loginTitle:"เข้าสู่ระบบ",loginDesc:"กรุณากรอกอีเมล Gmail และรหัสผ่านของคุณ",phEmail:"กรอก @gmail.com ของคุณ",phPass:"กรอกรหัสผ่าน",btnLoginSubmit:"เข้าสู่ระบบ",reg1Title:"สมัครสมาชิกใหม่",reg1Desc:"รองรับการสมัครด้วยบัญชี Gmail เท่านั้น (@gmail.com)",btnNext:"ถัดไป",reg2Title:"ตั้งรหัสผ่าน",reg2Desc:"ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร",phSetPass:"ตั้งรหัสผ่านใหม่",reg3Title:"กรอกรหัสยืนยัน",reg3Desc:"เราได้ส่งรหัสยืนยัน 6 หลักไปยัง Gmail ของคุณแล้ว",phCode:"รหัส 6 หลัก",btnResend:"ส่งอีกครั้ง",btnFinishReg:"เสร็จสิ้นและเข้าสู่ระบบ",errGmail:"รองรับเฉพาะอีเมล @gmail.com เท่านั้น",errPass:"รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร",errCode:"รหัสยืนยันไม่ถูกต้อง",toastCode:"รหัสยืนยัน Gmail ของคุณคือ - ",tabFollowing:"กำลังติดตาม",tabForYou:"สำหรับคุณ",vTitle1:"ดนตรีและไลฟ์สไตล์วัยรุ่นรัฐฉาน",u1:"@จายแลง_ตองยี",p1:"สวัสดีวัยรุ่นรัฐฉานทุกคน ยินดีต้อนรับสู่พื้นที่วิดีโอสั้นของพวกเรา",m1:"เสียงต้นฉบับ - ตองยี",vTitle2:"เรียนรู้ทักษะและเทคโนโลยี",u2:"@นางหมอก_ล่าเสี้ยว",p2:"มาแลกเปลี่ยนความรู้และทำความรู้จักเพื่อนใหม่ทั่วรัฐฉานกันค่ะ",m2:"เสียงต้นฉบับ - ล่าเสี้ยว",btnShare:"แชร์",postTitle:"สร้างโพสต์ใหม่",postDesc:"แชร์เรื่องราวของคุณลงในฟีด",phPTitle:"ใส่หัวข้อ",phPBody:"เขียนข้อความของคุณ...",btnPub:"โพสต์เลย",sFollow:"กำลังติดตาม",sFans:"ผู้ติดตาม",sLikes:"ถูกใจ",dCmt:"ความคิดเห็น",sCmt:"ใช้งานง่ายมาก สนับสนุนเลยครับ!",phCmt:"เขียนความคิดเห็น...",btnSend:"ส่ง",navHome:"หน้าหลัก",navDis:"ค้นหา",navChat:"กล่องข้อความ",navMe:"ฉัน",navLogout:"ออกจากระบบ"}
+};
+let cur='shn',vcode='',reg={e:'',p:''};
+function setLang(l){cur=l;document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));document.getElementById('btn-'+l).classList.add('active');const d=L[l];document.querySelectorAll('[data-i18n]').forEach(e=>{if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n]});document.querySelectorAll('[data-i18n-ph]').forEach(e=>{if(d[e.dataset.i18nPh])e.placeholder=d[e.dataset.i18nPh]});document.querySelectorAll('.err').forEach(e=>e.style.display='none')}
+function go(id){document.querySelectorAll('.err').forEach(e=>e.style.display='none');document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s-main').classList.remove('active');document.getElementById(id).classList.add('active')}
+function okGmail(e){return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(e)}
+function startReg(){['r-email','r-pass','r-code'].forEach(i=>document.getElementById(i).value='');go('s-r1')}
+function step1(){const e=document.getElementById('r-email').value.trim(),er=document.getElementById('r1-err');if(!okGmail(e)){er.textContent=L[cur].errGmail;er.style.display='block';return}reg.e=e.toLowerCase();go('s-r2')}
+function step2(){const p=document.getElementById('r-pass').value.trim(),er=document.getElementById('r2-err');if(p.length<6){er.textContent=L[cur].errPass;er.style.display='block';return}reg.p=p;go('s-r3');sendCode()}
+function sendCode(){vcode=Math.floor(100000+Math.random()*900000)+'';const t=document.getElementById('toast');t.textContent=L[cur].toastCode+vcode;t.style.display='block'}
+function finishReg(){const c=document.getElementById('r-code').value.trim(),er=document.getElementById('r3-err');if(c!==vcode){er.textContent=L[cur].errCode;er.style.display='block';return}enter(reg.e)}
+function doLogin(){const e=document.getElementById('l-email').value.trim(),p=document.getElementById('l-pass').value.trim(),er=document.getElementById('l-err');if(!okGmail(e)){er.textContent=L[cur].errGmail;er.style.display='block';return}if(p.length<6){er.textContent=L[cur].errPass;er.style.display='block';return}enter(e.toLowerCase())}
+function enter(e){document.getElementById('p-email').textContent=e;go('s-main')}
+function logout(){go('s-welcome')}
+function topTab(b){document.querySelectorAll('.tt-tab').forEach(t=>t.classList.remove('active'));b.classList.add('active')}
+function bnav(t,b){document.querySelectorAll('.nbtn').forEach(x=>x.classList.remove('active'));if(b.classList.contains('nbtn'))b.classList.add('active');document.getElementById('t-home').style.display=t==='home'?'flex':'none';document.getElementById('t-post').classList.toggle('active',t==='post');document.getElementById('t-me').classList.toggle('active',t==='me')}
+function follow(b){b.classList.toggle('ok');b.textContent=b.classList.contains('ok')?'✓':'+'}
+function heart(b){b.classList.toggle('liked')}
+function openCmt(){document.getElementById('drawer').classList.add('open')}
+function closeCmt(){document.getElementById('drawer').classList.remove('open')}
+function addCmt(){const i=document.getElementById('cinput'),v=i.value.trim();if(!v)return;const u=document.getElementById('p-email').textContent.split('@')[0];const d=document.createElement('div');d.className='cbub';d.innerHTML='<b style="color:var(--gold)">@'+u+'</b>: '+v;document.getElementById('clist').appendChild(d);i.value=''}
+function pub(){const t=document.getElementById('ntitle').value.trim(),b=document.getElementById('ntext').value.trim();if(!t&&!b)return;const u=document.getElementById('p-email').textContent.split('@')[0];const s=document.createElement('div');s.className='slide bg3';s.innerHTML='<div class="art"><div class="disc">✦</div><div style="font-size:18px;font-weight:800;color:var(--gold)">'+t+'</div></div><div class="rbar"><div class="av">ME</div><button class="act" onclick="heart(this)"><span class="ico">♥</span><span class="cnt">1</span></button><button class="act" onclick="openCmt()"><span class="ico">💬</span><span class="cnt">0</span></button></div><div class="binfo"><div class="auth">@'+u+'</div><div class="cap">'+b+'</div></div>';const f=document.getElementById('feed');f.insertBefore(s,f.firstChild);document.getElementById('ntitle').value='';document.getElementById('ntext').value='';bnav('home',document.querySelector('.nbtn'));f.scrollTop=0}
+function share(){if(navigator.clipboard)navigator.clipboard.writeText(window.location.href)}
+setLang('shn');
+</script>
+</body>
+</html>
