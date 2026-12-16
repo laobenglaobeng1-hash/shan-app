@@ -337,6 +337,22 @@ function copyLink(el){if(navigator.clipboard)navigator.clipboard.writeText(windo
 })();
 </script> 
 <style>body,.app{height:100dvh!important;min-height:100dvh!important}.welcome-hero,.hero{padding:10px 0!important}.app-subtitle,.sub{margin-bottom:18px!important}.btns,.btn-group{padding-bottom:24px!important}.btn1,.btn2,.btn-primary,.btn-secondary{padding:13px!important}</style>
+<style>.app:has(#s-main.active) #lang-fab{display:none!important}</style>
+<script>
+Object.assign(L.shn,{setLangTitle:"ၽႃႇသႃႇၵႂၢမ်းၼႂ်းဢႅပ်ႉ"});
+Object.assign(L.my,{setLangTitle:"အက်ပ်ဘာသာစကား"});
+Object.assign(L.en,{setLangTitle:"App language"});
+Object.assign(L.zh,{setLangTitle:"应用语言"});
+Object.assign(L.th,{setLangTitle:"ภาษาของแอป"});
+(function(){
+  const es=document.getElementById('extra-set');
+  if(es&&!document.getElementById('set-lang-row')){
+    es.insertAdjacentHTML('afterbegin','<div class="srow" id="set-lang-row" style="cursor:pointer" onclick="closeSet();toggleLangPop()"><span data-i18n="setLangTitle"></span><span style="color:var(--gold)" id="set-lang-val">'+LNAME[cur]+' ›</span></div>');
+    const oldSet=setLang;setLang=function(l){oldSet(l);const v=document.getElementById('set-lang-val');if(v)v.textContent=LNAME[l]+' ›'};
+  }
+  setLang(cur);
+})();
+</script>
 </body>
 </html>
 
