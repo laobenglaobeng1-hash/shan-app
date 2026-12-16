@@ -615,6 +615,36 @@ function endCall(){document.getElementById('call-ui').classList.remove('open');i
   setLang(cur);
 })();
   </script>
+  <style>.plus-grid{display:none;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 10px;background:#161d26;border-top:1px solid var(--line);text-align:center}.plus-grid.open{display:grid}.pitem{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted);cursor:pointer}.pcircle{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}</style>
+<script>
+Object.assign(L.shn,{pmAlbum:"ၶႅပ်းႁၢင်ႈ",pmCam:"ၵွင်ႈထၢႆႇ",pmPet:"တူဝ်သတ်းဢွၼ်ႇ",pmGame:"လဵၼ်ႈၵဵမ်း",pmCard:"ဝႂ်ၶေႃႈၵႂၢမ်း",pmSwap:"လႅၵ်ႈၶႅပ်းႁၢင်ႈ",pmShareV:"ပၼ်ႇပုၼ်ႈငဝ်းတူင်ႉ"});
+Object.assign(L.my,{pmAlbum:"ဓာတ်ပုံ",pmCam:"ကင်မရာ",pmPet:"ချစ်စရာအကောင်လေး",pmGame:"ဂိမ်းဆော့မည်",pmCard:"နှုတ်ခွန်းဆက်ကတ်",pmSwap:"ပုံလဲမည်",pmShareV:"ဗီဒီယိုမျှဝေမည်"});
+Object.assign(L.en,{pmAlbum:"Album",pmCam:"Camera",pmPet:"Chat Pet",pmGame:"Play Game",pmCard:"Greeting Card",pmSwap:"Photo Swap",pmShareV:"Share Post"});
+Object.assign(L.zh,{pmAlbum:"相册",pmCam:"相机",pmPet:"热聊萌宠",pmGame:"来一局",pmCard:"贺卡",pmSwap:"以图换图",pmShareV:"分享发布内容"});
+Object.assign(L.th,{pmAlbum:"อัลบั้ม",pmCam:"กล้อง",pmPet:"สัตว์เลี้ยงแชท",pmGame:"เล่นเกม",pmCard:"การ์ดอวยพร",pmSwap:"สลับรูปภาพ",pmShareV:"แชร์โพสต์"});
+function openProChat(name,code){
+  document.getElementById('pc-name').textContent=name;
+  document.getElementById('pc-av').textContent=code||'01';
+  document.getElementById('pc-msgs').innerHTML='<div class="cbub" style="align-self:flex-start">'+L[cur].chatPreview1+'</div>';
+  document.getElementById('pro-chat').classList.add('open');
+}
+function sendProMsg(){const i=document.getElementById('pc-inp'),v=i.value.trim();if(!v)return;appendBubble('<div class="cbub" style="align-self:flex-end;background:rgba(250,204,21,.2);border:1px solid var(--gold)">'+v+'</div>');i.value=''}
+function sendEmoji(e){document.getElementById('emoji-box').classList.remove('open');appendBubble('<div style="align-self:flex-end;font-size:34px">'+e+'</div>')}
+function sendVoice(){appendBubble('<div class="voice-pill" style="align-self:flex-end">▶ ıllıı 0:03</div>')}
+function sendChatMedia(inp){const f=inp.files[0];if(!f)return;const u=URL.createObjectURL(f);appendBubble(f.type.startsWith('video')?'<video src="'+u+'" controls style="max-width:180px;border-radius:12px;align-self:flex-end"></video>':'<img src="'+u+'" style="max-width:180px;border-radius:12px;align-self:flex-end">')}
+function appendBubble(h){const b=document.getElementById('pc-msgs');b.insertAdjacentHTML('beforeend',h);b.scrollTop=b.scrollHeight}
+(function(){
+  const pc=document.getElementById('pro-chat'),ct=pc?.querySelector('.ctool');
+  if(ct&&!document.getElementById('plus-grid')){
+    ct.insertAdjacentHTML('beforebegin','<div class="plus-grid" id="plus-grid"><label class="pitem"><div class="pcircle">🖼</div><span data-i18n="pmAlbum"></span><input type="file" accept="image/*,video/*" style="display:none" onchange="sendChatMedia(this)"></label><label class="pitem"><div class="pcircle">📷</div><span data-i18n="pmCam"></span><input type="file" accept="image/*" capture="environment" style="display:none" onchange="sendChatMedia(this)"></label><div class="pitem" onclick="sendEmoji(\'🐱\')"><div class="pcircle">🐱</div><span data-i18n="pmPet"></span></div><div class="pitem" onclick="sendEmoji(\'🎮\')"><div class="pcircle">🎮</div><span data-i18n="pmGame"></span></div><div class="pitem" onclick="sendEmoji(\'💌\')"><div class="pcircle">💌</div><span data-i18n="pmCard"></span></div><div class="pitem" onclick="sendEmoji(\'🔄\')"><div class="pcircle">🔄</div><span data-i18n="pmSwap"></span></div><div class="pitem" onclick="appendBubble(\'<div class=cbub style=align-self:flex-end>🎬 \'+L[cur].vTitle1+\'</div>\')"><div class="pcircle">▶</div><span data-i18n="pmShareV"></span></div></div>');
+    ct.insertAdjacentHTML('beforeend','<button class="cico" onclick="document.getElementById(\'plus-grid\').classList.toggle(\'open\')">⊕</button>');
+  }
+  const rows=document.querySelectorAll('#t-chat .noti-row');
+  if(rows[2])rows[2].onclick=()=>openProChat(L[cur].u1,'01');
+  if(rows[3])rows[3].onclick=()=>openProChat(L[cur].u2,'02');
+  setLang(cur);
+})();
+</script>
                                         
                                         
 
