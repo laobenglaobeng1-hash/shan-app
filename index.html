@@ -1,1 +1,95 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ၸိုင်ႈတႆး</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#ededed;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{background:#07c160;color:#fff;height:50px;padding:0 15px;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+select{background:rgba(0,0,0,.2);color:#fff;border:none;padding:5px 8px;border-radius:6px}
+select option{color:#000;background:#fff}
+#login{flex:1;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px}
+.ico{width:70px;height:70px;background:#07c160;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:bold;margin-bottom:15px}
+.ipt{width:100%;max-width:300px;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin:8px 0}
+.btn{width:100%;max-width:300px;padding:12px;background:#07c160;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:8px}
+#app{flex:1;display:none;flex-direction:column;overflow:hidden}
+.page{flex:1;overflow-y:auto;display:none;flex-direction:column}
+.page.on{display:flex}
+.row{background:#fff;padding:12px 15px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee}
+.av{width:42px;height:42px;border-radius:8px;background:#07c160;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.nav{height:54px;background:#f7f7f7;border-top:1px solid #ddd;display:flex}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#666}
+.ni.on{color:#07c160;font-weight:bold}
+#room{position:fixed;inset:0;background:#ededed;z-index:99;display:none;flex-direction:column}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:75%;padding:9px 13px;border-radius:10px;font-size:15px;word-break:break-word}
+.me{align-self:flex-end;background:#95ec69}
+.ot{align-self:flex-start;background:#fff}
+.bar{background:#f7f7f7;padding:8px;display:flex;gap:8px;border-top:1px solid #ddd}
+.bar input{flex:1;padding:9px 12px;border:1px solid #ddd;border-radius:20px}
+.bar button{background:#07c160;color:#fff;border:none;padding:0 16px;border-radius:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="top"><span id="hd">ၸိုင်ႈတႆး</span><select id="ls" onchange="setL(this.value)"><option value="shn">လိၵ်ႈတႆး</option><option value="my">မြန်မာ</option><option value="zh">中文</option><option value="en">English</option><option value="th">ภาษาไทย</option></select></div>
+<div id="login"><div class="ico" id="lg">တႆး</div><h3 id="wl" style="margin-bottom:15px"></h3><input id="nm" class="ipt"><input id="ph" class="ipt"><button class="btn" id="bt" onclick="reg()"></button></div>
+<div id="app">
+<div id="p1" class="page on"><div class="row" onclick="openR('global',L[cl].gr)"><div class="av" style="background:#fa9d3b" id="ha">တႆး</div><div><b id="gr"></b><div style="font-size:12px;color:#888" id="gs"></div></div></div><div id="rc"></div></div>
+<div id="p2" class="page"><div style="padding:8px 15px;font-size:12px;color:#888" id="au"></div><div id="ul"></div></div>
+<div id="p3" class="page"><div class="row" onclick="openR('global',L[cl].gr)"><div class="av" style="background:#10aeff">◎</div><div><b id="mm"></b><div style="font-size:12px;color:#888" id="ms"></div></div></div></div>
+<div id="p4" class="page"><div class="row"><div class="av" id="ma"></div><div><b id="mn"></b><div style="font-size:12px;color:#888" id="mi"></div></div></div><div class="row" style="justify-content:space-between"><span id="clb"></span><b style="color:#07c160" id="mll"></b></div></div>
+<div class="nav"><div class="ni on" onclick="tab(1,this)">💬<span id="n1"></span></div><div class="ni" onclick="tab(2,this)">👥<span id="n2"></span></div><div class="ni" onclick="tab(3,this)">🧭<span id="n3"></span></div><div class="ni" onclick="tab(4,this)">👤<span id="n4"></span></div></div>
+</div>
+<div id="room"><div class="top"><span onclick="closeR()" style="font-size:22px;padding-right:10px">←</span><span id="rt" style="flex:1"></span></div><div id="msgs"></div><div class="bar"><input id="ci" onkeypress="if(event.key==='Enter')snd()"><button id="sb" onclick="snd()"></button></div></div>
+<script type="module">
+const cdn='ht'+'tps:/'+'/www.'+'gstatic.'+'com/firebasejs/10.8.0/';
+const{initializeApp}=await import(cdn+'firebase-app.js');
+const{getAuth,signInAnonymously}=await import(cdn+'firebase-auth.js');
+const{getFirestore,collection,doc,setDoc,addDoc,query,orderBy,limit,onSnapshot,serverTimestamp}=await import(cdn+'firebase-firestore.js');
+const app=initializeApp({apiKey:"AIzaSyAO53yY-nwObPVuAHjxgtQds_AD7cJHB4o",authDomain:'shan-youth.'+'firebaseapp.'+'com',projectId:"shan-youth",storageBucket:'shan-youth.'+'firebas
+e.'+'app',messagingSenderId:"450533264990",appId:"1:450533264990:web:57470034c0b63609ec2ecf"});
+const auth=getAuth(app),db=getFirestore(app);
+let me=null,rid=null,unsub=null;window.cl=localStorage.getItem('sl')||'shn';
+window.L={
+shn:{lg:"တႆး",ln:"လိၵ်ႈတႆး",tt:"ၸိုင်ႈတႆး",wl:"ယိၼ်း๸ီႁပ်ႉတွၼ်ႈ ၸိုင်ႈတႆး",np:"သႂ်ႇၸိုဝ်ႈၸဝ်ႈၵဝ်ႇ",pp:"မၢႆၾူၼ်း",bt:"ၶဝ်ႈၸႂ်ႉတိုဝ်း",gr:"ႁွင်ႈလၢတ်ႈတေႃႇ ၸိုင်ႈတႆး",gs:"ၵူၼ်းၼႂ်းမိူင်းတႆး ႁူမ်ႈၵၼ်လၢတ်ႈတေႃႇ",au:"ဢူၺ်းၵေႃႉတင်းမူတ်း",mm:"တူင်ႉၼိုင် ၸိုင်ႈတႆး",ms:"တူၺ်းၶၢဝ်ႇ လႄႈ ၵၢၼ်တူင်ႉၼိုင်မႂ်ႇ",clb:"ၽႃႇသႃႇၵႂၢမ်း",n1:"လၢတ်ႈတေႃႇ",n2:"ဢူၺ်းၵေႃႉ",n3:"ႁႃႁၼ်",n4:"ၵဝ်ၶႃႈ",mp:"တႅမ်ႈၶေႃႈၵႂၢမ်း",sb:"သူင်ႇ",id:"မၢႆမၵ်း"},
+my:{lg:"ရှမ်း",ln:"မြန်မာ",tt:"ရှမ်းချတ်",wl:"ရှမ်းချတ်မှ ကြိုဆိုပါသည်",np:"သင့်အမည် ထည့်ပါ",pp:"ဖုန်းနံပါတ်",bt:"အသုံးပြုမည်",gr:"ရှမ်းပြည် စကားပြောခန်း",gs:"အားလုံး စုပေါင်းစကားပြောရန်",au:"အသုံးပြုသူအားလုံး",mm:"ရှမ်းလူမှုကွန်ရက်",ms:"သတင်းနှင့် လှုပ်ရှားမှုအသစ်များ",clb:"ဘာသာစကား",n1:"ချတ်",n2:"မိတ်ဆွေ",n3:"ရှာဖွေရန်",n4:"ကျွန်ုပ်",mp:"စာရိုက်ပါ",sb:"ပို့မည်",id:"အမှတ်"},
+zh:{lg:"掸",ln:"中文",tt:"掸邦聊天",wl:"欢迎使用掸邦聊天",np:"请输入你的昵称",pp:"手机号码",bt:"进入软件",gr:"掸邦交流大厅",gs:"点击进入全员实时聊天室",au:"所有注册好友",mm:"掸邦动态圈",ms:"查看本地动态与最新消息",clb:"当前语言",n1:"聊天",n2:"通讯录",n3:"发现",n4:"我",mp:"输入消息",sb:"发送",id:"账号"},
+en:{lg:"SC",ln:"English",tt:"Shan Chat",wl:"Welcome to Shan Chat",np:"Enter your name",pp:"Phone number",bt:"Continue",gr:"Shan Public Room",gs:"Tap to join public chat",au:"All Contacts",mm:"Shan Moments",ms:"Explore news and updates",clb:"Language",n1:"Chats",n2:"Contacts",n3:"Discover",n4:"Me",mp:"Type a message",sb:"Send",id:"Account"},
+th:{lg:"ไท",ln:"ภาษาไทย",tt:"ไทใหญ่แชท",wl:"ยินดีต้อนรับสู่ไทใหญ่แชท",np:"ใส่ชื่อของคุณ",pp:"เบอร์โทรศัพท์",bt:"เข้าใช้งาน",gr:"ห้องแชทรวมไทใหญ่",gs:"แตะเพื่อเข้าร่วมแชทกลุ่ม",au:"รายชื่อทั้งหมด",mm:"ไทใหญ่โมเมนต์",ms:"ดูข่าวสารและอัปเดตใหม่",clb:"ภาษา",n1:"แชท",n2:"ผู้ติดต่อ",n3:"ค้นพบ",n4:"ฉัน",mp:"พิมพ์ข้อความ",sb:"ส่ง",id:"บัญชี"}
+};
+window.setL=l=>{cl=l;localStorage.setItem('sl',l);document.getElementById('ls').value=l;const t=L[l];document.title=t.tt;['hd','lg','ha','wl','bt','gr','gs','au','mm','ms','clb','n1','n2','n3','n4','sb'].forEach((k,i)=>{const ids=['hd','lg','ha','wl','bt','gr','gs','au','mm','ms','clb','n1','n2','n3','n4','sb'];const keys=['tt','lg','lg','wl','bt','gr','gs','au','mm','ms','clb','n1','n2','n3','n4','sb'];document.getElementById(ids[i]).innerText=t[keys[i]]});document.getElementById('nm').placeholder=t.np;document.getElementById('ph').placeholder=t.pp;document.getElementById('ci').placeholder=t.mp;document.getElementById('mll').innerText=t.ln;if(me)document.getElementById('mi').innerText=t.id+":"+me.p};
+setL(cl);
+window.reg=async()=>{const n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim();if(!n)return alert(L[cl].np);const r=await signInAnonymously(auth);me={u:r.user.uid,n,p:p||r.user.uid.slice(0,6)};localStorage.setItem('su',JSON.stringify(me));await setDoc(doc(db,"users",me.u),{uid:me.u,name:me.n,phone:me.p,t:serverTimestamp()},{merge:true});go()};
+function go(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';document.getElementById('mn').innerText=me.n;document.getElementById('mi').innerText=L[cl].id+":"+me.p;document.getElementById('ma').innerText=me.n.slice(0,2);onSnapshot(collection(db,"users"),s=>{let h="";s.forEach(d=>{const u=d.data();if(u.uid===me.u)return;const r=[me.u,u.uid].sort().join('_');h+=`<div class="row" onclick="openR('${r}','${u.name}')"><div class="av">${u.name.slice(0,2)}</div><div><b>${u.name}</b><div style="font-size:12px;color:#888">${u.phone||''}</div></div></div>`});document.getElementById('ul').innerHTML=h;document.getElementById('rc').innerHTML=h})}
+const sv=localStorage.getItem('su');if(sv){me=JSON.parse(sv);signInAnonymously(auth).then(go)}
+window.tab=(i,e)=>{document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));document.getElementById('p'+i).classList.add('on');e.classList.add('on')};
+window.openR=(r,t)=>{rid=r;document.getElementById('rt').innerText=t;document.getElementById('room').style.display='flex';if(unsub)unsub();unsub=onSnapshot(query(collection(db,"rooms",r,"messages"),orderBy("createdAt","asc"),limit(80)),s=>{let h="";s.forEach(d=>{const m=d.data();h+=`<div class="b ${m.uid===me.u?'me':'ot'}"><div style="font-size:11px;color:#666">${m.name}</div>${m.text}</div>`});const b=document.getElementById('msgs');b.innerHTML=h;b.scrollTop=b.scrollHeight})};
+window.closeR=()=>{document.getElementById('room').style.display='none';if(unsub)unsub()};
+window.snd=async()=>{const i=document.getElementById('ci'),v=i.value.trim();if(!v||!rid)return;i.value="";await addDoc(collection(db,"rooms",rid,"messages"),{uid:me.u,name:me.n,text:v,createdAt:serverTimestamp()})};
+</script>
+</body>
+</html>
+e.'+'app',messagingSenderId:"450533264990",appId:"1:450533264990:web:57470034c0b63609ec2ecf"});
+const auth=getAuth(app),db=getFirestore(app);
+let me=null,rid=null,unsub=null;window.cl=localStorage.getItem('sl')||'shn';
+window.L={
+shn:{lg:"တႆး",ln:"လိၵ်ႈတႆး",tt:"ၸိုင်ႈတႆး",wl:"ယိၼ်း๸ီႁပ်ႉတွၼ်ႈ ၸိုင်ႈတႆး",np:"သႂ်ႇၸိုဝ်ႈၸဝ်ႈၵဝ်ႇ",pp:"မၢႆၾူၼ်း",bt:"ၶဝ်ႈၸႂ်ႉတိုဝ်း",gr:"ႁွင်ႈလၢတ်ႈတေႃႇ ၸိုင်ႈတႆး",gs:"ၵူၼ်းၼႂ်းမိူင်းတႆး ႁူမ်ႈၵၼ်လၢတ်ႈတေႃႇ",au:"ဢူၺ်းၵေႃႉတင်းမူတ်း",mm:"တူင်ႉၼိုင် ၸိုင်ႈတႆး",ms:"တူၺ်းၶၢဝ်ႇ လႄႈ ၵၢၼ်တူင်ႉၼိုင်မႂ်ႇ",clb:"ၽႃႇသႃႇၵႂၢမ်း",n1:"လၢတ်ႈတေႃႇ",n2:"ဢူၺ်းၵေႃႉ",n3:"ႁႃႁၼ်",n4:"ၵဝ်ၶႃႈ",mp:"တႅမ်ႈၶေႃႈၵႂၢမ်း",sb:"သူင်ႇ",id:"မၢႆမၵ်း"},
+my:{lg:"ရှမ်း",ln:"မြန်မာ",tt:"ရှမ်းချတ်",wl:"ရှမ်းချတ်မှ ကြိုဆိုပါသည်",np:"သင့်အမည် ထည့်ပါ",pp:"ဖုန်းနံပါတ်",bt:"အသုံးပြုမည်",gr:"ရှမ်းပြည် စကားပြောခန်း",gs:"အားလုံး စုပေါင်းစကားပြောရန်",au:"အသုံးပြုသူအားလုံး",mm:"ရှမ်းလူမှုကွန်ရက်",ms:"သတင်းနှင့် လှုပ်ရှားမှုအသစ်များ",clb:"ဘာသာစကား",n1:"ချတ်",n2:"မိတ်ဆွေ",n3:"ရှာဖွေရန်",n4:"ကျွန်ုပ်",mp:"စာရိုက်ပါ",sb:"ပို့မည်",id:"အမှတ်"},
+zh:{lg:"掸",ln:"中文",tt:"掸邦聊天",wl:"欢迎使用掸邦聊天",np:"请输入你的昵称",pp:"手机号码",bt:"进入软件",gr:"掸邦交流大厅",gs:"点击进入全员实时聊天室",au:"所有注册好友",mm:"掸邦动态圈",ms:"查看本地动态与最新消息",clb:"当前语言",n1:"聊天",n2:"通讯录",n3:"发现",n4:"我",mp:"输入消息",sb:"发送",id:"账号"},
+en:{lg:"SC",ln:"English",tt:"Shan Chat",wl:"Welcome to Shan Chat",np:"Enter your name",pp:"Phone number",bt:"Continue",gr:"Shan Public Room",gs:"Tap to join public chat",au:"All Contacts",mm:"Shan Moments",ms:"Explore news and updates",clb:"Language",n1:"Chats",n2:"Contacts",n3:"Discover",n4:"Me",mp:"Type a message",sb:"Send",id:"Account"},
+th:{lg:"ไท",ln:"ภาษาไทย",tt:"ไทใหญ่แชท",wl:"ยินดีต้อนรับสู่ไทใหญ่แชท",np:"ใส่ชื่อของคุณ",pp:"เบอร์โทรศัพท์",bt:"เข้าใช้งาน",gr:"ห้องแชทรวมไทใหญ่",gs:"แตะเพื่อเข้าร่วมแชทกลุ่ม",au:"รายชื่อทั้งหมด",mm:"ไทใหญ่โมเมนต์",ms:"ดูข่าวสารและอัปเดตใหม่",clb:"ภาษา",n1:"แชท",n2:"ผู้ติดต่อ",n3:"ค้นพบ",n4:"ฉัน",mp:"พิมพ์ข้อความ",sb:"ส่ง",id:"บัญชี"}
+};
+window.setL=l=>{cl=l;localStorage.setItem('sl',l);document.getElementById('ls').value=l;const t=L[l];document.title=t.tt;['hd','lg','ha','wl','bt','gr','gs','au','mm','ms','clb','n1','n2','n3','n4','sb'].forEach((k,i)=>{const ids=['hd','lg','ha','wl','bt','gr','gs','au','mm','ms','clb','n1','n2','n3','n4','sb'];const keys=['tt','lg','lg','wl','bt','gr','gs','au','mm','ms','clb','n1','n2','n3','n4','sb'];document.getElementById(ids[i]).innerText=t[keys[i]]});document.getElementById('nm').placeholder=t.np;document.getElementById('ph').placeholder=t.pp;document.getElementById('ci').placeholder=t.mp;document.getElementById('mll').innerText=t.ln;if(me)document.getElementById('mi').innerText=t.id+":"+me.p};
+setL(cl);
+window.reg=async()=>{const n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim();if(!n)return alert(L[cl].np);const r=await signInAnonymously(auth);me={u:r.user.uid,n,p:p||r.user.uid.slice(0,6)};localStorage.setItem('su',JSON.stringify(me));await setDoc(doc(db,"users",me.u),{uid:me.u,name:me.n,phone:me.p,t:serverTimestamp()},{merge:true});go()};
+function go(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';document.getElementById('mn').innerText=me.n;document.getElementById('mi').innerText=L[cl].id+":"+me.p;document.getElementById('ma').innerText=me.n.slice(0,2);onSnapshot(collection(db,"users"),s=>{let h="";s.forEach(d=>{const u=d.data();if(u.uid===me.u)return;const r=[me.u,u.uid].sort().join('_');h+=`<div class="row" onclick="openR('${r}','${u.name}')"><div class="av">${u.name.slice(0,2)}</div><div><b>${u.name}</b><div style="font-size:12px;color:#888">${u.phone||''}</div></div></div>`});document.getElementById('ul').innerHTML=h;document.getElementById('rc').innerHTML=h})}
+const sv=localStorage.getItem('su');if(sv){me=JSON.parse(sv);signInAnonymously(auth).then(go)}
+window.tab=(i,e)=>{document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));document.getElementById('p'+i).classList.add('on');e.classList.add('on')};
+window.openR=(r,t)=>{rid=r;document.getElementById('rt').innerText=t;document.getElementById('room').style.display='flex';if(unsub)unsub();unsub=onSnapshot(query(collection(db,"rooms",r,"messages"),orderBy("createdAt","asc"),limit(80)),s=>{let h="";s.forEach(d=>{const m=d.data();h+=`<div class="b ${m.uid===me.u?'me':'ot'}"><div style="font-size:11px;color:#666">${m.name}</div>${m.text}</div>`});const b=document.getElementById('msgs');b.innerHTML=h;b.scrollTop=b.scrollHeight})};
+window.closeR=()=>{document.getElementById('room').style.display='none';if(unsub)unsub()};
+window.snd=async()=>{const i=document.getElementById('ci'),v=i.value.trim();if(!v||!rid)return;i.value="";await addDoc(collection(db,"rooms",rid,"messages"),{uid:me.u,name:me.n,text:v,createdAt:serverTimestamp()})};
+</script>
+</body>
+</html>
