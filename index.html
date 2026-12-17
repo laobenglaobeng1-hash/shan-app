@@ -3,22 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Shan Youth - ၵူၼ်းၼုမ်ႇတႆး</title>
+<title>Shan Youth</title>
 <style>
-:root{--bg:#06090e;--card:#151c26;--gold:#facc15;--green:#16a34a;--pink:#fe2c55;--muted:#94a3b8;--line:#263241}
+:root{--card:#151c26;--gold:#facc15;--green:#16a34a;--pink:#fe2c55;--muted:#94a3b8;--line:#263241}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Pyidaungsu","Noto Sans Shan","Noto Sans Myanmar","Noto Sans Thai",sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;display:flex;justify-content:center;min-height:100vh}
 .app{width:100%;max-width:480px;min-height:100vh;background:linear-gradient(180deg,#111924,#06090e);position:relative;display:flex;flex-direction:column;padding:20px}
 .lang-fab{position:fixed;top:14px;right:14px;z-index:300;background:rgba(21,28,38,.95);border:1.5px solid var(--gold);border-radius:20px;padding:6px 12px;color:var(--gold);font-size:12px;font-weight:800;cursor:pointer}
 .lang-pop{position:fixed;top:50px;right:14px;z-index:300;background:#161d26;border:1px solid var(--gold);border-radius:12px;padding:6px;display:none;flex-direction:column;gap:4px;width:155px;box-shadow:0 10px 25px rgba(0,0,0,.9)}
 .lang-pop.show{display:flex}
-.lopt{padding:8px 10px;border-radius:8px;background:transparent;border:none;color:#fff;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.lopt{padding:9px 10px;border-radius:8px;background:transparent;border:none;color:#fff;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
 .lopt.active{background:rgba(250,204,21,.2);color:var(--gold)}
-.screen{display:none;flex:1;flex-direction:column;justify-content:center}
-.screen.active{display:flex}
-.emblem{width:88px;height:88px;border-radius:24px;margin:0 auto 18px;background:linear-gradient(135deg,#facc15,#16a34a,#dc2626);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#000;box-shadow:0 10px 30px rgba(250,204,21,.25)}
-.title{font-size:26px;font-weight:800;color:var(--gold);text-align:center;margin-bottom:8px}
-.sub{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;margin-bottom:28px}
+.screen{display:none;flex:1;flex-direction:column;justify-content:center}.screen.active{display:flex}
+.emblem{width:88px;height:88px;border-radius:24px;margin:0 auto 18px;background:linear-gradient(135deg,#facc15,#16a34a,#dc2626);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#000}
+.title{font-size:24px;font-weight:800;color:var(--gold);text-align:center;margin-bottom:8px}
+.sub{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;margin-bottom:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 .inp{width:100%;padding:13px 14px;background:#0b1017;border:1.5px solid var(--line);border-radius:10px;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
 .inp:focus{border-color:var(--gold)}
@@ -29,35 +28,166 @@ body{background:#000;color:#fff;display:flex;justify-content:center;min-height:1
 .msg.ok{display:block;background:rgba(22,163,74,.2);border:1px solid var(--green);color:#86efac}
 .msg.err{display:block;background:rgba(254,44,85,.18);border:1px solid var(--pink);color:#fda4af}
 .tag{display:inline-block;padding:4px 10px;border-radius:20px;background:rgba(22,163,74,.2);border:1px solid var(--green);color:#4ade80;font-size:12px;font-weight:700;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
-.row:last-child{border-bottom:none}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border-bottom:none}
+.av-box{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;border:2px dashed var(--gold);background:#0b1017;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;font-size:30px;color:var(--gold)}
+.av-box img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
-<div class="app">
-  <button class="lang-fab" onclick="toggleLang()">A ▾ <span id="cur-lang">ၸိုင်ႈတႆး</span></button>
+<div class="app" onclick="closeLangOnOutside(event)">
+  <button class="lang-fab" id="lang-fab" onclick="toggleLang(event)">A ▾ <span id="cur-lang">ၸိုင်ႈတႆး</span></button>
   <div class="lang-pop" id="lang-pop">
-    <button class="lopt active" onclick="setLang('shn')">ၸိုင်ႈတႆး (Shan)</button>
-    <button class="lopt" onclick="setLang('my')">မြန်မာ (Burmese)</button>
-    <button class="lopt" onclick="setLang('zh')">中文 (Chinese)</button>
+    <button class="lopt active" onclick="setLang('shn')">ၸိုင်ႈတႆး</button>
+    <button class="lopt" onclick="setLang('my')">မြန်မာ</button>
+    <button class="lopt" onclick="setLang('zh')">中文</button>
     <button class="lopt" onclick="setLang('en')">English</button>
-    <button class="lopt" onclick="setLang('th')">ไทย (Thai)</button>
-  </div>
-
-  <!-- 1. 欢迎页 -->
-  <div class="screen active" id="s-welcome">
+    <button class="lopt" onclick="setLang('th')">ไทย</button>
+  </div><div class="screen active" id="s-welcome">
     <div class="emblem">SY</div>
-    <h1 class="title" data-i18n="appName">Shan Youth</h1>
-    <p class="sub" data-i18n="appSub">ၵူၼ်းၼုမ်ႇတႆး · 掸邦青年五语社交平台</p>
-    <button class="btn1" onclick="showScreen('s-reg')" data-i18n="btnGoReg">注册新账号 (Gmail)</button>
-    <button class="btn2" onclick="showScreen('s-login')" data-i18n="btnGoLogin">已有账号登录</button>
+    <h1 class="title" data-i18n="appName"></h1>
+    <p class="sub" data-i18n="appSub"></p>
+    <button class="btn1" onclick="showScreen('s-reg1')" data-i18n="btnGoReg"></button>
+    <button class="btn2" onclick="showScreen('s-login')" data-i18n="btnGoLogin"></button>
   </div>
-
-  <!-- 2. 真实 Gmail 注册页 -->
-  <div class="screen" id="s-reg">
-    <h2 class="title" style="font-size:21px;text-align:left" data-i18n="regTitle">创建 Gmail 账号</h2>
-    <p class="sub" style="text-align:left;margin-bottom:16px" data-i18n="regDesc">请输入真实 @gmail.com，系统将发送谷歌官方验证邮件</p>
-    <div id="reg-msg" class="msg"></div>
+  <div class="screen" id="s-reg1">
+    <h2 class="title" style="font-size:20px;text-align:left" data-i18n="r1Title"></h2>
+    <p class="sub" style="text-align:left;margin-bottom:14px" data-i18n="r1Desc"></p>
+    <div id="r1-msg" class="msg"></div>
     <div class="card">
-      <input type="text" id="r-nick" class="inp" data-i18n-ph="phNick" placeholder="设置昵称 (如: SaiLeng)">
-      <input type="tel" id="r-phone" class="inp" data-i18n-ph="phPhone" placeholder="手
+      <input type="email" id="r-email" class="inp" data-i18n-ph="phEmail">
+      <input type="password" id="r-pass" class="inp" data-i18n-ph="phPass8">
+      <button class="btn1" onclick="step1SendGmail()" data-i18n="btnSendCode"></button>
+    </div>
+    <button class="btn-ghost" onclick="showScreen('s-welcome')" data-i18n="btnBack"></button>
+  </div>
+  <div class="screen" id="s-reg2">
+    <div class="emblem" style="font-size:32px">✉</div>
+    <h2 class="title" style="font-size:20px" data-i18n="r2Title"></h2>
+    <p class="sub" data-i18n="r2Desc"></p>
+    <div id="r2-msg" class="msg"></div>
+    <div class="card">
+      <input type="text" id="r-code" class="inp" maxlength="6" style="text-align:center;letter-spacing:6px;font-weight:800" data-i18n-ph="phCode6">
+      <button class="btn1" onclick="step2VerifyGmail()" data-i18n="btnVerifyNext"></button>
+      <button class="btn2" onclick="resendRegEmail()" data-i18n="btnResend"></button>
+    </div>
+    <button class="btn-ghost" onclick="doLogout()" data-i18n="btnBack"></button>
+  </div>
+  <div class="screen" id="s-reg3">
+    <h2 class="title" style="font-size:20px;text-align:left" data-i18n="r3Title"></h2>
+    <p class="sub" style="text-align:left;margin-bottom:14px" data-i18n="r3Desc"></p>
+    <div id="r3-msg" class="msg"></div>
+    <div class="card">
+      <input type="text" id="r-name" class="inp" data-i18n-ph="phName">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px" data-i18n="lblDob"></div>
+      <input type="date" id="r-dob" class="inp">
+      <button class="btn1" onclick="step3SaveInfo()" data-i18n="btnContinue"></button>
+    </div>
+  </div><div class="screen" id="s-reg4">
+    <h2 class="title" style="font-size:20px" data-i18n="r4Title"></h2>
+    <p class="sub" data-i18n="r4Desc"></p>
+    <div class="card" style="text-align:center">
+      <label class="av-box" id="av-preview">+<input type="file" accept="image/*" style="display:none" onchange="pickAvatar(this)"></label>
+      <button class="btn1" onclick="step4Finish(false)" data-i18n="btnFinish"></button>
+      <button class="btn-ghost" style="color:var(--gold);font-weight:700" onclick="step4Finish(true)" data-i18n="btnSkip"></button>
+    </div>
+  </div>
+  <div class="screen" id="s-login">
+    <h2 class="title" style="font-size:20px;text-align:left" data-i18n="loginTitle"></h2>
+    <p class="sub" style="text-align:left;margin-bottom:14px" data-i18n="loginDesc"></p>
+    <div id="login-msg" class="msg"></div>
+    <div class="card">
+      <input type="email" id="l-email" class="inp" data-i18n-ph="phEmail">
+      <input type="password" id="l-pass" class="inp" data-i18n-ph="phPass">
+      <button class="btn1" onclick="doLogin()" data-i18n="btnSubmitLogin"></button>
+      <button class="btn-ghost" style="color:var(--gold)" onclick="showScreen('s-forgot')" data-i18n="btnForgot"></button>
+    </div>
+    <button class="btn-ghost" onclick="showScreen('s-welcome')" data-i18n="btnBack"></button>
+  </div>
+  <div class="screen" id="s-forgot">
+    <h2 class="title" style="font-size:20px;text-align:left" data-i18n="fgTitle"></h2>
+    <p class="sub" style="text-align:left;margin-bottom:14px" data-i18n="fgDesc"></p>
+    <div id="fg-msg" class="msg"></div>
+    <div class="card">
+      <input type="email" id="fg-email" class="inp" data-i18n-ph="phEmail">
+      <button class="btn1" onclick="doResetPass()" data-i18n="btnSendReset"></button>
+    </div>
+    <button class="btn-ghost" onclick="showScreen('s-login')" data-i18n="btnBack"></button>
+  </div>
+  <div class="screen" id="s-home" style="justify-content:flex-start;padding-top:45px">
+    <div class="tag" data-i18n="serverOk"></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="av-box" id="home-av" style="width:56px;height:56px;margin:0;border-style:solid;font-size:20px">SY</div>
+      <h2 class="title" style="text-align:left;font-size:20px;margin:0" id="u-welcome"></h2>
+    </div>
+    <div class="card">
+      <div class="row"><span style="color:var(--muted)" data-i18n="lblName"></span><strong id="u-name" style="color:var(--gold)">-</strong></div>
+      <div class="row"><span style="color:var(--muted)">Gmail</span><strong id="u-email">-</strong></div>
+      <div class="row"><span style="color:var(--muted)" data-i18n="lblDob"></span><strong id="u-dob">-</strong></div>
+      <div class="row"><span style="color:var(--muted)" data-i18n="lblStatus"></span><strong style="color:#4ade80" data-i18n="valVerified"></strong></div>
+    </div>
+    <button class="btn2" onclick="doLogout()" data-i18n="btnLogout"></button>
+  </div>
+</div>
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAO53yY-nwObPVuAHjxgtQds_AD7cJHB4o",
+    authDomain: "https://firebaseapp.com",
+    projectId: "shan-youth",
+    storageBucket: "shan-youth.firebasestorage.app",
+    messagingSenderId: "450533264990",
+    appId: "1:450533264990:web:57470034c0b63609ec2ecf",
+    measurementId: "G-2JV78PQ1L6"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const i18n = {
+    shn: { label:"ၸိုင်ႈတႆး", appName:"ၵူၼ်းၼုမ်ႇတႆး", appSub:"Shan Youth · ပလႅတ်ႉၾွမ်းၵူၼ်းၼုမ်ႇတႆး 5 ၽႃႇသႃႇ", btnGoReg:"သၢင်ႈဢၵွင်ႉမႂ်ႇ", btnGoLogin:"ၶဝ်ႈၼႂ်းဢၵွင်ႉ", r1Title:"သၢင်ႈဢၵွင်ႉ Gmail", r1Desc:"သႂ်ႇ Gmail လႄႈ မၢႆလပ်ႉ 8 တူဝ်ၶိုၼ်ႈၼိူဝ် (တူဝ်ယႂ်ႇလႄႈတူဝ်ဢွၼ်ႇ)", phEmail:"သႂ်ႇ @gmail.com", phPass8:"မၢႆလပ်ႉ 8 တူဝ် (Abc12345)", btnSendCode:"သူင်ႇလိၵ်ႈယိုၼ်ယၼ် Gmail", r2Title:"ယိုၼ်ယၼ် Gmail", r2Desc:"ပိုတ်ႇ Gmail ယဝ်ႉတဵၵ်းလိၵ်ႈယိုၼ်ယၼ် ဢမ်ႇၼၼ် သႂ်ႇ Code 6 တူဝ်", phCode6:"Code 6 တူဝ်", btnVerifyNext:"ယိုၼ်ယၼ်ယဝ်ႉ သိုပ်ႇၵႂႃႇ", btnResend:"သူင်ႇလိၵ်ႈယိုၼ်ယၼ်ထႅင်ႈ", r3Title:"သႂ်ႇၸိုဝ်ႈ လႄႈ ဝၼ်းၵိူတ်ႇ", r3Desc:"ၶႅၼ်းတေႃႈသႂ်ႇၶေႃႈမုၼ်းၸဝ်ႈၵဝ်ႇ", phName:"ၸိုဝ်ႈတဵမ်", lblDob:"ဝၼ်းၵိူတ်ႇ", btnContinue:"သိုပ်ႇၵႂႃႇ", r4Title:"သႂ်ႇႁၢင်ႈ Profile", r4Desc:"လိືၵ်ႈႁၢင်ႈၸဝ်ႈၵဝ်ႇ ဢမ်ႇၼၼ် တဵၵ်း Skip", btnFinish:"ယဝ်ႉတူဝ်ႈ", btnSkip:"Skip", loginTitle:"ၶဝ်ႈၼႂ်းဢၵွင်ႉ", loginDesc:"သႂ်ႇ Gmail လႄႈ မၢႆလပ်ႉဢၼ်သၢင်ႈဝႆႉ", phPass:"မၢႆလပ်ႉ", btnSubmitLogin:"ၶဝ်ႈၼႂ်းဢၵွင်ႉ", btnForgot:"လိုမ်းမၢႆလပ်ႉ?", fgTitle:"မႄးမၢႆလပ်ႉမႂ်ႇ", fgDesc:"သႂ်ႇ Gmail ၸဝ်ႈၵဝ်ႇ တႃႇႁပ်ႉလိၵ်ႈမႄးမၢႆလပ်ႉ", btnSendReset:"သူင်ႇလိၵ်ႈမႄးမၢႆလပ်ႉ", btnBack:"← ပွၵ်ႈၶိုၼ်း", serverOk:"● ၵွင်ႉသၢၼ် Server ယဝ်ႉ", lblName:"ၸိုဝ်ႈ", lblStatus:"ငဝ်းလၢႆး", valVerified:"✔ ယိုၼ်ယၼ် Gmail ယဝ်ႉ", btnLogout:"ဢွၵ်ႇဢၵွင်ႉ", greet:"မႂ်ႇသုင်ၶႃႈ ", errPassRule:"မၢႆလပ်ႉတေႃႈလႆႈမီး 8 တူဝ်ၶိုၼ်ႈၼိူဝ် လႄႈ တူဝ်လိၵ်ႈယႂ်ႇ (A-Z) တူဝ်ဢွၼ်ႇ (a-z)", errNotVer:"ပႆႇယိုၼ်ယၼ် ၶႅၼ်းတေႃႈတဵၵ်းလိၵ်ႈၼႂ်း Gmail ဢွၼ်တၢင်း", okResetSent:"✔ သူင်ႇလိၵ်ႈမႄးမၢႆလပ်ႉၵႂႃႇၼႂ်း Gmail ယဝ်ႉ" },
+    my: { label:"မြန်မာ", appName:"Shan Youth", appSub:"သျှမ်းလူငယ် ဘာသာစကား ၅ မျိုး လူမှုကွန်ရက်", btnGoReg:"အကောင့်အသစ်ဖွင့်မည်", btnGoLogin:"အကောင့်ဝင်မည်", r1Title:"Gmail အကောင့်ဖွင့်ခြင်း", r1Desc:"Gmail နှင့် စကားဝှက် အနည်းဆုံး ၈ လုံး (အကြီးအသေးရော) ထည့်ပါ", phEmail:"@gmail.com ထည့်ပါ", phPass8:"စကားဝှက် ၈ လုံး (Abc12345)", btnSendCode:"Gmail အတည်ပြုစာပို့မည်", r2Title:"Gmail အတည်ပြုပါ", r2Desc:"Gmail ထဲမှ အတည်ပြုလင့်ခ်ကိုနှိပ်ပါ သို့မဟုတ် Code ၆ လုံးထည့်ပါ", phCode6:"Code ၆ လုံး", btnVerifyNext:"အတည်ပြုပြီး ဆက်သွားမည်", btnResend:"အတည်ပြုစာ ထပ်ပို့မည်", r3Title:"အမည် နှင့် မွေးသက္ကရာဇ်", r3Desc:"သင့်အချက်အလက်များ ဖြည့်သွင်းပါ", phName:"အမည်အပြည့်အစုံ", lblDob:"မွေးသက္ကရာဇ်", btnContinue:"ဆက်သွားမည်", r4Title:"Profile ပုံထည့်မည်", r4Desc:"ပုံရွေးချယ်ပါ သို့မဟုတ် Skip နှိပ်ပါ", btnFinish:"ပြီးစီးပါပြီ", btnSkip:"Skip", loginTitle:"အကောင့်ဝင်ရန်", loginDesc:"ဖွင့်ထားသော Gmail နှင့် စကားဝှက်ထည့်ပါ", phPass:"စကားဝှက်", btnSubmitLogin:"ဝင်မည်", btnForgot:"စကားဝှက်မေ့နေပါသလား?", fgTitle:"စကားဝှက်အသစ်ပြောင်းရန်", fgDesc:"စကားဝှက်ပြောင်းရန် Gmail ထည့်ပါ", btnSendReset:"Gmail သို့စာပို့မည်", btnBack:"← နောက်သို့", serverOk:"● Server နှင့် ချိတ်ဆက်ပြီးပါပြီ", lblName:"အမည်", lblStatus:"အခြေအနေ", valVerified:"✔ Gmail အတည်ပြုပြီး", btnLogout:"အကောင့်ထွက်မည်", greet:"မင်္ဂလာပါ ", errPassRule:"စကားဝှက်သည် အနည်းဆုံး ၈ လုံးရှိပြီး အကြီး (A-Z) နှင့် အသေး (a-z) ပါဝင်ရမည်", errNotVer:"အတည်မပြုရသေးပါ။ Gmail ထဲဝင်၍ လင့်ခ်ကို အရင်နှိပ်ပါ", okResetSent:"✔ စကားဝှက်ပြောင်းရန် Gmail သို့ ပို့လိုက်ပါပြီ" },zh: { label:"中文", appName:"Shan Youth", appSub:"支持五种语言的掸邦青年社交平台", btnGoReg:"注册新账号", btnGoLogin:"已有账号登录", r1Title:"创建 Gmail 账号", r1Desc:"输入 Gmail 并设置至少 8 位大小写字母混合密码", phEmail:"输入 @gmail.com", phPass8:"至少8位含大小写密码 (如 Abc12345)", btnSendCode:"发送 Gmail 验证邮件", r2Title:"验证 Gmail 邮箱", r2Desc:"请打开 Gmail 点击官方验证链接（或输入邮件验证码）", phCode6:"6位验证码", btnVerifyNext:"确认已验证并继续", btnResend:"重新发送验证邮件", r3Title:"填写姓名与出生日期", r3Desc:"请完善你的基础个人资料", phName:"输入你的姓名", lblDob:"出生日期", btnContinue:"继续", r4Title:"添加头像", r4Desc:"上传个人头像，或直接点击跳过", btnFinish:"完成注册", btnSkip:"跳过", loginTitle:"账号登录", loginDesc:"输入已注册的 Gmail 和密码", phPass:"输入密码", btnSubmitLogin:"立即登录", btnForgot:"忘记密码？", fgTitle:"重置密码", fgDesc:"输入你的 Gmail 以接收官方密码重置邮件", btnSendReset:"发送验证重置邮件", btnBack:"← 返回", serverOk:"● 已连接云端 Server", lblName:"姓名", lblStatus:"账号状态", valVerified:"✔ 已通过 Gmail 验证", btnLogout:"退出账号", greet:"欢迎回来 ", errPassRule:"密码必须至少 8 位，且同时包含大写字母 (A-Z) 和小写字母 (a-z)", errNotVer:"尚未检测到验证，请先打开 Gmail 点击验证邮件里的链接", okResetSent:"✔ 密码重置邮件已发送至你的 Gmail，请查收并重设密码" },
+    en: { label:"English", appName:"Shan Youth", appSub:"5-Language Social Platform for Shan Youth", btnGoReg:"Sign Up", btnGoLogin:"Log In", r1Title:"Create Gmail Account", r1Desc:"Enter Gmail and a password with 8+ chars (upper & lowercase)", phEmail:"Enter @gmail.com", phPass8:"8+ chars upper & lower (Abc12345)", btnSendCode:"Send Gmail Verification", r2Title:"Verify Gmail", r2Desc:"Click the link sent to your Gmail or enter 6-digit code", phCode6:"6-digit code", btnVerifyNext:"Verified, Continue", btnResend:"Resend Email", r3Title:"Name & Date of Birth", r3Desc:"Complete your basic profile details", phName:"Full Name", lblDob:"Date of Birth", btnContinue:"Continue", r4Title:"Add Profile Photo", r4Desc:"Upload a photo or tap Skip", btnFinish:"Finish", btnSkip:"Skip", loginTitle:"Log In", loginDesc:"Sign in with your Gmail and password", phPass:"Password", btnSubmitLogin:"Log In", btnForgot:"Forgot Password?", fgTitle:"Reset Password", fgDesc:"Enter your Gmail to receive a reset link", btnSendReset:"Send Reset Email", btnBack:"← Back", serverOk:"● Connected to Cloud Server", lblName:"Name", lblStatus:"Status", valVerified:"✔ Gmail Verified", btnLogout:"Log Out", greet:"Welcome ", errPassRule:"Password must be 8+ chars with both uppercase (A-Z) and lowercase (a-z)", errNotVer:"Not verified yet. Open Gmail and click the verification link first", okResetSent:"✔ Password reset email sent to your Gmail" },
+    th: { label:"ไทย", appName:"Shan Youth", appSub:"แพลตฟอร์มโซเชียล 5 ภาษาสำหรับเยาวชนไทใหญ่", btnGoReg:"สมัครสมาชิกใหม่", btnGoLogin:"เข้าสู่ระบบ", r1Title:"สร้างบัญชี Gmail", r1Desc:"กรอก Gmail และตั้งรหัสผ่านอย่างน้อย 8 ตัว (พิมพ์ใหญ่และพิมพ์เล็ก)", phEmail:"กรอก @gmail.com", phPass8:"รหัสผ่าน 8 ตัวขึ้นไป (Abc12345)", btnSendCode:"ส่งอีเมลยืนยัน Gmail", r2Title:"ยืนยัน Gmail", r2Desc:"กดลิงก์ยืนยันใน Gmail ของคุณ หรือกรอกรหัส 6 หลัก", phCode6:"รหัส 6 หลัก", btnVerifyNext:"ยืนยันแล้ว ดำเนินการต่อ", btnResend:"ส่งอีเมลอีกครั้ง", r3Title:"ชื่อ และ วันเกิด", r3Desc:"กรอกข้อมูลส่วนตัวของคุณ", phName:"ชื่อ-นามสกุล", lblDob:"วันเดือนปีเกิด", btnContinue:"ดำเนินการต่อ", r4Title:"เพิ่มรูปโปรไฟล์", r4Desc:"เลือกรูปภาพ หรือกด Skip", btnFinish:"เสร็จสิ้น", btnSkip:"Skip", loginTitle:"เข้าสู่ระบบ", loginDesc:"กรอก Gmail และรหัสผ่านที่สมัครไว้", phPass:"รหัสผ่าน", btnSubmitLogin:"เข้าสู่ระบบ", btnForgot:"ลืมรหัสผ่าน?", fgTitle:"รีเซ็ตรหัสผ่าน", fgDesc:"กรอก Gmail เพื่อรับอีเมลตั้งรหัสผ่านใหม่", btnSendReset:"ส่งอีเมลรีเซ็ตรหัสผ่าน", btnBack:"← กลับ", serverOk:"● เชื่อมต่อ Server แล้ว", lblName:"ชื่อ", lblStatus:"สถานะ", valVerified:"✔ ยืนยัน Gmail แล้ว", btnLogout:"ออกจากระบบ", greet:"ยินดีต้อนรับ ", errPassRule:"รหัสผ่านต้องมีอย่างน้อย 8 ตัว และมีทั้งตัวพิมพ์ใหญ่ (A-Z) และพิมพ์เล็ก (a-z)", errNotVer:"ยังไม่พบการยืนยัน กรุณาเปิด Gmail และกดลิงก์ยืนยันก่อน", okResetSent:"✔ ส่งอีเมลรีเซ็ตรหัสผ่านไปที่ Gmail แล้ว" }
+  };let curLang = 'shn', regDraft = { name: '', dob: '', avatar: '' }, curProfile = null;
+  window.toggleLang = (e) => { e.stopPropagation(); document.getElementById('lang-pop').classList.toggle('show'); };
+  window.closeLangOnOutside = (e) => { if (!e.target.closest('#lang-pop') && !e.target.closest('#lang-fab')) document.getElementById('lang-pop').classList.remove('show'); };
+  window.setLang = (l) => {
+    curLang = l; document.getElementById('lang-pop').classList.remove('show');
+    document.getElementById('cur-lang').innerText = i18n[l].label;
+    document.querySelectorAll('.lopt').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(l)));
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[l][k]) el.innerText = i18n[l][k]; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.getAttribute('data-i18n-ph'); if (i18n[l][k]) el.placeholder = i18n[l][k]; });
+    if (curProfile) document.getElementById('u-welcome').innerText = i18n[l].greet + curProfile.name;
+  };
+  window.showScreen = (id) => { document.getElementById('lang-pop').classList.remove('show'); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); };
+  function showMsg(id, text, isOk) { const el = document.getElementById(id); el.innerText = text; el.className = 'msg ' + (isOk ? 'ok' : 'err'); }
+  window.step1SendGmail = async () => {
+    const email = document.getElementById('r-email').value.trim(), pass = document.getElementById('r-pass').value;
+    if (!email.toLowerCase().endsWith('@gmail.com') || pass.length < 8 || !/[A-Z]/.test(pass) || !/[a-z]/.test(pass)) return showMsg('r1-msg', i18n[curLang].errPassRule, false);
+    try { const cred = await createUserWithEmailAndPassword(auth, email, pass); await sendEmailVerification(cred.user); showScreen('s-reg2'); } catch (e) { showMsg('r1-msg', 'Error: ' + e.code, false); }
+  };
+  window.step2VerifyGmail = async () => { if (!auth.currentUser) return; await auth.currentUser.reload(); if (auth.currentUser.emailVerified) showScreen('s-reg3'); else showMsg('r2-msg', i18n[curLang].errNotVer, false); };
+  window.resendRegEmail = async () => { if (!auth.currentUser) return; try { await sendEmailVerification(auth.currentUser); showMsg('r2-msg', '✔ ' + i18n[curLang].r2Title, true); } catch (e) { showMsg('r2-msg', 'Error: ' + e.code, false); } };
+  window.step3SaveInfo = () => { const name = document.getElementById('r-name').value.trim(), dob = document.getElementById('r-dob').value; if (!name || !dob) return; regDraft.name = name; regDraft.dob = dob; showScreen('s-reg4'); };
+  window.pickAvatar = (inp) => {
+    const file = inp.files[0]; if (!file) return; const reader = new FileReader();
+    reader.onload = (e) => { const img = new Image(); img.onload = () => { const cvs = document.createElement('canvas'); cvs.width = 160; cvs.height = 160; cvs.getContext('2d').drawImage(img, 0, 0, 160, 160); regDraft.avatar = cvs.toDataURL('image/jpeg', 0.7); document.getElementById('av-preview').innerHTML = `<img src="${regDraft.avatar}">`; }; img.src = e.target.result; };
+    reader.readAsDataURL(file);
+  };
+  window.step4Finish = async (isSkip) => { if (!auth.currentUser) return; await setDoc(doc(db, "users", auth.currentUser.uid), { uid: auth.currentUser.uid, name: regDraft.name, dob: regDraft.dob, email: auth.currentUser.email.toLowerCase(), avatar: isSkip ? '' : regDraft.avatar, lang: curLang, friends: [], createdAt: serverTimestamp() }); loadHomeProfile(auth.currentUser); };
+  window.doLogin = async () => { const email = document.getElementById('l-email').value.trim(), pass = document.getElementById('l-pass').value; try { const cred = await signInWithEmailAndPassword(auth, email, pass); if (!cred.user.emailVerified) { showScreen('s-reg2'); return showMsg('r2-msg', i18n[curLang].errNotVer, false); } loadHomeProfile(cred.user); } catch (e) { showMsg('login-msg', 'Error: ' + e.code, false); } };
+  window.doResetPass = async () => { const email = document.getElementById('fg-email').value.trim(); if (!email.toLowerCase().endsWith('@gmail.com')) return; try { await sendPasswordResetEmail(auth, email); showMsg('fg-msg', i18n[curLang].okResetSent, true); } catch (e) { showMsg('fg-msg', 'Error: ' + e.code, false); } };
+  async function loadHomeProfile(user) {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (snap.exists()) { const d = snap.data(); curProfile = d; document.getElementById('u-welcome').innerText = i18n[curLang].greet + d.name; document.getElementById('u-name').innerText = d.name; document.getElementById('u-email').innerText = d.email; document.getElementById('u-dob').innerText = d.dob || '-'; if (d.avatar) document.getElementById('home-av').innerHTML = `<img src="${d.avatar}">`; showScreen('s-home'); } else { showScreen('s-reg3'); }
+  }
+  window.doLogout = async () => { curProfile = null; await signOut(auth); showScreen('s-welcome'); };
+  onAuthStateChanged(auth, (user) => { if (user && user.emailVerified) loadHomeProfile(user); });
+  setLang('shn');
+</script>
+</body>
+</html>
