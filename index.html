@@ -31,17 +31,14 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       backdrop-filter: blur(18px);
       border-left: 1px solid rgba(255, 255, 255, 0.08);
       border-right: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
     }
 
-    /* 通用隐藏类 */
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* ========== 登录/注册页 ========== */
     .auth-screen {
@@ -62,7 +59,20 @@
 
     .auth-logo-wrap {
       text-align: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .avatar-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
     }
 
     .avatar-logo.lg {
@@ -73,20 +83,11 @@
       margin: 0 auto 12px;
     }
 
-    .auth-logo-wrap h1 {
-      font-size: 24px;
-      font-weight: 700;
-    }
-
-    .auth-logo-wrap p {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-top: 6px;
-      line-height: 1.5;
-    }
+    .auth-logo-wrap h1 { font-size: 24px; font-weight: 700; }
+    .auth-logo-wrap p { font-size: 13px; color: #94a3b8; margin-top: 6px; line-height: 1.5; }
 
     .auth-card {
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(30, 41, 59, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 18px;
       padding: 20px;
@@ -115,14 +116,11 @@
       font-weight: 600;
     }
 
-    .auth-tab.active {
-      background: #2563eb;
-      color: #fff;
-    }
+    .auth-tab.active { background: #2563eb; color: #fff; }
 
     .field-input {
       width: 100%;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #f8fafc;
       padding: 12px 14px;
@@ -131,9 +129,7 @@
       outline: none;
     }
 
-    .field-input:focus {
-      border-color: #38bdf8;
-    }
+    .field-input:focus { border-color: #38bdf8; }
 
     .primary-btn {
       width: 100%;
@@ -145,7 +141,6 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
     }
 
     .secondary-btn {
@@ -177,47 +172,17 @@
     }
 
     .header {
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.9);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      z-index: 10;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 16px;
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
-    }
-
-    .brand-info h1 {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: #94a3b8;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-info h1 { font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94a3b8; }
 
     .dot {
       width: 7px;
@@ -225,61 +190,77 @@
       border-radius: 50%;
       background: #22c55e;
       box-shadow: 0 0 8px #22c55e;
-      animation: pulse 2s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
 
     .lang-select {
       background: rgba(255, 255, 255, 0.1);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 6px 8px;
+      padding: 5px 8px;
       border-radius: 10px;
       font-size: 12px;
       outline: none;
-      cursor: pointer;
     }
-
-    .lang-select option {
-      background: #1e293b;
-      color: #f8fafc;
-    }
+    .lang-select option { background: #1e293b; color: #f8fafc; }
 
     .logout-btn {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 6px 9px;
+      padding: 5px 9px;
       border-radius: 10px;
       font-size: 12px;
       cursor: pointer;
+    }
+
+    /* 黄金广告/公告位 */
+    .ad-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(234, 88, 12, 0.2));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+      font-size: 12px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .ad-tag {
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
       white-space: nowrap;
     }
 
+    /* 消息列表 */
     .chat-box {
       flex: 1;
-      padding: 16px;
+      padding: 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       scroll-behavior: smooth;
+    }
+
+    .empty-tip {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 40px;
+      line-height: 1.6;
     }
 
     .msg-row {
       display: flex;
       flex-direction: column;
-      max-width: 82%;
+      max-width: 84%;
       animation: fadeIn 0.2s ease-out;
     }
 
@@ -288,24 +269,18 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .msg-row.other {
-      align-self: flex-start;
-    }
-
-    .msg-row.me {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
+    .msg-row.other { align-self: flex-start; }
+    .msg-row.me { align-self: flex-end; align-items: flex-end; }
 
     .sender-name {
       font-size: 11px;
       color: #94a3b8;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       margin-left: 4px;
     }
 
     .bubble {
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 16px;
       font-size: 15px;
       line-height: 1.6;
@@ -323,24 +298,32 @@
       background: linear-gradient(135deg, #2563eb, #06b6d4);
       border-bottom-right-radius: 4px;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
     }
 
     .msg-meta {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: 11px;
       color: #64748b;
     }
 
+    .del-btn {
+      background: none;
+      border: none;
+      color: #f87171;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* 快捷表情栏 */
     .quick-bar {
       display: flex;
-      gap: 10px;
-      padding: 8px 14px 4px;
+      gap: 8px;
+      padding: 6px 12px 4px;
       overflow-x: auto;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
     }
     .quick-bar::-webkit-scrollbar { display: none; }
 
@@ -348,16 +331,17 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 16px;
       font-size: 14px;
       cursor: pointer;
       white-space: nowrap;
     }
 
+    /* 输入区 */
     .input-area {
-      padding: 10px 12px 16px;
-      background: rgba(15, 23, 42, 0.92);
+      padding: 8px 12px 10px;
+      background: rgba(15, 23, 42, 0.95);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -369,28 +353,50 @@
       background: rgba(30, 41, 59, 0.95);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #f8fafc;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 22px;
       font-size: 15px;
       line-height: 1.4;
       outline: none;
     }
 
-    .msg-input:focus {
-      border-color: #38bdf8;
-    }
-
     .send-btn {
       background: linear-gradient(135deg, #06b6d4, #2563eb);
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 22px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
+
+    /* 底部三大实用频道导航 */
+    .bottom-nav {
+      display: flex;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 4px 10px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-radius: 10px;
+    }
+
+    .nav-btn span.icon { font-size: 18px; }
+    .nav-btn.active { color: #38bdf8; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -412,7 +418,7 @@
     <div class="auth-logo-wrap">
       <div class="avatar-logo lg">SC</div>
       <h1>Shan Chat</h1>
-      <p id="auth-subtitle">连接中文、英文、泰文、缅文、掸文好友</p>
+      <p id="auth-subtitle">连接掸邦与东南亚五语言好友 · 聊天/招工/互助</p>
     </div>
 
     <div class="auth-card">
@@ -422,7 +428,7 @@
       </div>
 
       <input type="text" id="auth-name" class="field-input hidden" placeholder="你的昵称 (例如: 阿龙)" />
-      <input type="email" id="auth-email" class="field-input" placeholder="邮箱地址" />
+      <input type="text" id="auth-user" class="field-input" placeholder="用户名或手机号 (例如: along88)" />
       <input type="password" id="auth-password" class="field-input" placeholder="密码 (至少6位)" />
 
       <div id="auth-error" class="auth-error"></div>
@@ -438,10 +444,10 @@
       <div class="brand">
         <div class="avatar-logo">SC</div>
         <div class="brand-info">
-          <h1>Shan Chat</h1>
+          <h1 id="channel-title">交友大厅</h1>
           <div class="status">
             <span class="dot"></span>
-            <span id="status-text">已连接 · 实时聊天</span>
+            <span id="status-text">已连接 · 实时在线</span>
           </div>
         </div>
       </div>
@@ -458,6 +464,12 @@
       </div>
     </div>
 
+    <!-- 预留黄金广告/公告栏 -->
+    <div class="ad-banner">
+      <span class="ad-tag" id="ad-tag">公告</span>
+      <span id="ad-text">欢迎来到 Shan Chat！本地商家/招工置顶广告位火热招商中</span>
+    </div>
+
     <div class="chat-box" id="chat-box"></div>
 
     <div class="quick-bar">
@@ -466,12 +478,28 @@
       <button class="emoji-chip" onclick="sendQuick('👍')">👍</button>
       <button class="emoji-chip" onclick="sendQuick('🔥')">🔥</button>
       <button class="emoji-chip" onclick="sendQuick('❤️')">❤️</button>
-      <button class="emoji-chip" onclick="sendQuick('😂')">😂</button>
+      <button class="emoji-chip" onclick="sendQuick('🤝')">🤝</button>
     </div>
 
     <div class="input-area">
       <input type="text" id="msg-input" class="msg-input" placeholder="输入消息..." onkeypress="handleKeyPress(event)" />
       <button class="send-btn" id="send-btn" onclick="sendMessage()">发送</button>
+    </div>
+
+    <!-- 底部三大频道导航 -->
+    <div class="bottom-nav">
+      <button class="nav-btn active" id="nav-general" onclick="switchChannel('general')">
+        <span class="icon">💬</span>
+        <span id="nav-label-general">交友大厅</span>
+      </button>
+      <button class="nav-btn" id="nav-jobs" onclick="switchChannel('jobs')">
+        <span class="icon">💼</span>
+        <span id="nav-label-jobs">找工作/生意</span>
+      </button>
+      <button class="nav-btn" id="nav-help" onclick="switchChannel('help')">
+        <span class="icon">🤝</span>
+        <span id="nav-label-help">同城互助</span>
+      </button>
     </div>
   </div>
 
@@ -492,14 +520,16 @@
     getFirestore,
     collection,
     addDoc,
+    deleteDoc,
+    doc,
     query,
+    where,
     orderBy,
     limit,
     onSnapshot,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // 你的 Firebase 配置
   const firebaseConfig = {
     apiKey: "AIzaSyAO53yY-nwObPVuAHjxgtQds_AD7cJHB4o",
     authDomain: "shan-youth.firebaseapp.com",
@@ -517,96 +547,138 @@
   // 五种语言字典
   const i18n = {
     zh: {
-      subtitle: "连接中文、英文、泰文、缅文、掸文好友",
+      subtitle: "连接掸邦与东南亚五语言好友 · 聊天/招工/互助",
       tabLogin: "登录",
       tabRegister: "注册",
       namePh: "你的昵称 (例如: 阿龙)",
-      emailPh: "邮箱地址",
+      userPh: "用户名或手机号 (例如: along88)",
       passPh: "密码 (至少6位)",
       btnLogin: "立即登录",
       btnRegister: "注册并进入",
       btnAnon: "匿名快速体验",
-      status: "已连接 · 实时聊天",
+      status: "已连接 · 实时在线",
       logout: "退出",
+      adTag: "公告",
+      adText: "欢迎来到 Shan Chat！本地商家/招工置顶广告位火热招商中",
+      navGeneral: "交友大厅",
+      navJobs: "找工作/生意",
+      navHelp: "同城互助",
       msgPh: "输入消息...",
       send: "发送",
+      del: "删除",
       guest: "游客",
-      fillTip: "请填写完整邮箱和密码（至少6位）"
+      empty: "这个频道还没有消息，快来发第一条吧！",
+      fillTip: "请填写用户名/手机号和密码（至少6位）"
     },
     en: {
-      subtitle: "Connect friends in EN, ZH, TH, MY & SHN",
+      subtitle: "Shan & SEA 5-Language Hub · Chat / Jobs / Help",
       tabLogin: "Login",
       tabRegister: "Register",
       namePh: "Display Name",
-      emailPh: "Email address",
+      userPh: "Username or Phone",
       passPh: "Password (min 6 chars)",
       btnLogin: "Sign In",
       btnRegister: "Create Account",
       btnAnon: "Quick Guest Login",
-      status: "Connected · Live Chat",
+      status: "Connected · Live",
       logout: "Exit",
+      adTag: "AD",
+      adText: "Welcome to Shan Chat! Local business & job ad slots available.",
+      navGeneral: "Chat",
+      navJobs: "Jobs/Biz",
+      navHelp: "Help",
       msgPh: "Type a message...",
       send: "Send",
+      del: "Delete",
       guest: "Guest",
-      fillTip: "Please enter valid email and password (6+ chars)"
+      empty: "No messages here yet. Start the conversation!",
+      fillTip: "Please enter username/phone and password (6+ chars)"
     },
     th: {
-      subtitle: "เชื่อมต่อเพื่อนทั้ง 5 ภาษา: จีน อังกฤษ ไทย พม่า ไทใหญ่",
+      subtitle: "เชื่อมต่อเพื่อน 5 ภาษา · แชท / หางาน / ช่วยเหลือ",
       tabLogin: "เข้าสู่ระบบ",
       tabRegister: "สมัครสมาชิก",
       namePh: "ชื่อเล่นของคุณ",
-      emailPh: "อีเมล",
+      userPh: "ชื่อผู้ใช้หรือเบอร์โทร",
       passPh: "รหัสผ่าน (อย่างน้อย 6 ตัว)",
       btnLogin: "เข้าสู่ระบบ",
       btnRegister: "สมัครและเข้าแชท",
-      btnAnon: "เข้าใช้งานแบบผู้เยี่ยมชม",
-      status: "เชื่อมต่อแล้ว · แชทสด",
+      btnAnon: "เข้าแบบผู้เยี่ยมชม",
+      status: "เชื่อมต่อแล้ว · ออนไลน์",
       logout: "ออก",
+      adTag: "ประกาศ",
+      adText: "ยินดีต้อนรับสู่ Shan Chat! เปิดรับลงโฆษณาร้านค้าและรับสมัครงาน",
+      navGeneral: "ห้องแชท",
+      navJobs: "หางาน/ค้าขาย",
+      navHelp: "ช่วยเหลือ",
       msgPh: "พิมพ์ข้อความ...",
       send: "ส่ง",
+      del: "ลบ",
       guest: "ผู้เยี่ยมชม",
-      fillTip: "กรุณากรอกอีเมลและรหัสผ่านให้ถูกต้อง"
+      empty: "ยังไม่มีข้อความในห้องนี้ เริ่มพิมพ์เลย!",
+      fillTip: "กรุณากรอกชื่อผู้ใช้และรหัสผ่าน (อย่างน้อย 6 ตัว)"
     },
     my: {
-      subtitle: "တရုတ်၊ အင်္ဂလိပ်၊ ထိုင်း၊ မြန်မာ နှင့် ရှမ်း သူငယ်ချင်းများကို ချိတ်ဆက်ပါ",
+      subtitle: "ဘာသာ ၅ မျိုး ချိတ်ဆက်မှု · စကားပြော / အလုပ် / အကူအညီ",
       tabLogin: "ဝင်မည်",
-      tabRegister: "အကောင့်ဖွင့်မည်",
+      tabRegister: "အကောင့်ဖွင့်",
       namePh: "သင့်နာမည်",
-      emailPh: "အီးမေးလ်",
+      userPh: "အသုံးပြုသူအမည် သို့ ဖုန်းနံပါတ်",
       passPh: "စကားဝှက် (အနည်းဆုံး ၆ လုံး)",
       btnLogin: "အကောင့်ဝင်မည်",
       btnRegister: "ဖွင့်ပြီး ဝင်မည်",
-      btnAnon: "ဧည့်သည်အဖြစ် အမြန်ဝင်မည်",
-      status: "ချိတ်ဆက်ပြီး · တိုက်ရိုက်စကားပြော",
+      btnAnon: "ဧည့်သည်အဖြစ် ဝင်မည်",
+      status: "ချိတ်ဆက်ပြီး · အွန်လိုင်း",
       logout: "ထွက်",
+      adTag: "ကြော်ငြာ",
+      adText: "Shan Chat မှ ကြိုဆိုပါသည်! ဆိုင်နှင့် အလုပ်ကြော်ငြာများ လက်ခံနေပါသည်။",
+      navGeneral: "စကားပြော",
+      navJobs: "အလုပ်/စီးပွား",
+      navHelp: "အကူအညီ",
       msgPh: "စာရိုက်ပါ...",
       send: "ပို့မည်",
+      del: "ဖျက်",
       guest: "ဧည့်သည်",
-      fillTip: "အီးမေးလ်နှင့် စကားဝှက် (၆ လုံးအထက်) ဖြည့်ပါ"
+      empty: "စာမရှိသေးပါ။ ပထမဆုံး စာပို့လိုက်ပါ!",
+      fillTip: "အမည်နှင့် စကားဝှက် (၆ လုံးအထက်) ဖြည့်ပါ"
     },
     shn: {
-      subtitle: "ၵွင်ႉသၢၼ်ဢူၺ်းၵေႃႉ 5 ၽႃႇသႃႇ - ၶႄႇ၊ ဢိင်းၵလဵတ်ႈ၊ ထႆး၊ မၢၼ်ႈ၊ တႆး",
+      subtitle: "ၵွင်ႉသၢၼ် 5 ၽႃႇသႃႇ · ဢုပ်ႇၵၼ် / ႁႃၵၢၼ် / ၸွႆႈထႅမ်",
       tabLogin: "ၶဝ်ႈၸႂ်ႉ",
       tabRegister: "မၢႆၸိုဝ်ႈ",
       namePh: "ၸိုဝ်ႈလဵၼ်ႈသူ",
-      emailPh: "ဢီးမေးလ်",
+      userPh: "ၸိုဝ်ႈၽူႈၸႂ်ႉ ဢမ်ႇၼၼ် မၢႆၽူင်း",
       passPh: "ၶေႃႈလັບ (ဢႄႇသုတ်း 6 တူဝ်)",
       btnLogin: "ၶဝ်ႈၵမ်းလဵဝ်",
       btnRegister: "မၢႆၸိုဝ်ႈသေ ၶဝ်ႈ",
       btnAnon: "ၶဝ်ႈၸႂ်ႉၽႂ်းၽႂ်း (ၶႅၵ်ႇ)",
-      status: "ၵွင်ႉလႆႈယဝ်ႉ · ဢုပ်ႇၵၼ်ၵမ်းလဵဝ်",
+      status: "ၵွင်ႉလႆႈယဝ်ႉ · ဢွၼ်ႇလၢႆး",
       logout: "ဢွၵ်ႇ",
+      adTag: "ပိုၼ်ၽၢဝ်ႇ",
+      adText: "ႁူမ်ၸူမ်းႁပ်ႉတွၼ်ႈ Shan Chat! ႁပ်ႉပိုၼ်ၽၢဝ်ႇၵၢၼ်ငၢၼ်း လႄႈ ႁၢၼ်ႉၶၢႆ",
+      navGeneral: "ႁွင်ႈဢုပ်ႇၵၼ်",
+      navJobs: "ႁႃၵၢၼ်/ၵႃႉၶၢႆ",
+      navHelp: "ၸွႆႈထႅမ်",
       msgPh: "တႅမ်ႈလိၵ်ႈ...",
       send: "သူင်ႇ",
+      del: "မွတ်ႇ",
       guest: "ၶႅၵ်ႇ",
-      fillTip: "ၶႅၼ်းတေႃႈတႅမ်ႈ ဢီးမေးလ် လႄႈ ၶေႃႈလັບ"
+      empty: "ပႆႇမီးလိၵ်ႈၼႂ်းႁွင်ႈၼႆႉ။ ၸၢမ်းသူင်ႇဢွၼ်တၢင်း!",
+      fillTip: "ၶႅၼ်းတေႃႈတႅမ်ႈ ၸိုဝ်ႈ လႄႈ ၶေႃႈလັບ (6 တူဝ်ၶိုၼ်ႈၼိူဝ်)"
     }
   };
 
   let currentLang = 'zh';
   let authMode = 'login';
+  let currentChannel = 'general';
   let currentUser = null;
   let unsubscribeMessages = null;
+
+  function toInternalEmail(userInput) {
+    const clean = userInput.trim().toLowerCase().replace(/[^a-z0-9._@-]/g, '');
+    if (clean.includes('@')) return clean;
+    return `${clean}@shanchat.local`;
+  }
 
   window.changeLanguage = function(lang) {
     currentLang = lang;
@@ -617,14 +689,35 @@
     document.getElementById('tab-login').innerText = t.tabLogin;
     document.getElementById('tab-register').innerText = t.tabRegister;
     document.getElementById('auth-name').placeholder = t.namePh;
-    document.getElementById('auth-email').placeholder = t.emailPh;
+    document.getElementById('auth-user').placeholder = t.userPh;
     document.getElementById('auth-password').placeholder = t.passPh;
     document.getElementById('auth-submit-btn').innerText = authMode === 'login' ? t.btnLogin : t.btnRegister;
     document.getElementById('anon-btn').innerText = t.btnAnon;
     document.getElementById('status-text').innerText = t.status;
     document.getElementById('logout-btn').innerText = t.logout;
+    document.getElementById('ad-tag').innerText = t.adTag;
+    document.getElementById('ad-text').innerText = t.adText;
+    document.getElementById('nav-label-general').innerText = t.navGeneral;
+    document.getElementById('nav-label-jobs').innerText = t.navJobs;
+    document.getElementById('nav-label-help').innerText = t.navHelp;
     document.getElementById('msg-input').placeholder = t.msgPh;
     document.getElementById('send-btn').innerText = t.send;
+    updateChannelTitle();
+  };
+
+  function updateChannelTitle() {
+    const t = i18n[currentLang];
+    const map = { general: t.navGeneral, jobs: t.navJobs, help: t.navHelp };
+    document.getElementById('channel-title').innerText = map[currentChannel] || t.navGeneral;
+  }
+
+  window.switchChannel = function(channel) {
+    currentChannel = channel;
+    ['general', 'jobs', 'help'].forEach(ch => {
+      document.getElementById('nav-' + ch).classList.toggle('active', ch === channel);
+    });
+    updateChannelTitle();
+    listenMessages();
   };
 
   window.switchAuthMode = function(mode) {
@@ -638,21 +731,22 @@
   };
 
   window.submitAuth = async function() {
-    const email = document.getElementById('auth-email').value.trim();
+    const userVal = document.getElementById('auth-user').value.trim();
     const pass = document.getElementById('auth-password').value.trim();
     const name = document.getElementById('auth-name').value.trim();
     const errEl = document.getElementById('auth-error');
     errEl.innerText = '';
 
-    if (!email || pass.length < 6) {
+    if (!userVal || pass.length < 6) {
       errEl.innerText = i18n[currentLang].fillTip;
       return;
     }
 
+    const email = toInternalEmail(userVal);
     try {
       if (authMode === 'register') {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        const displayName = name || email.split('@')[0];
+        const displayName = name || userVal;
         await updateProfile(cred.user, { displayName });
       } else {
         await signInWithEmailAndPassword(auth, email, pass);
@@ -680,7 +774,6 @@
     await signOut(auth);
   };
 
-  // 监听登录状态
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     if (user) {
@@ -694,23 +787,33 @@
     }
   });
 
-  // 实时监听 Firestore 消息
   function listenMessages() {
     if (unsubscribeMessages) unsubscribeMessages();
-    const q = query(collection(db, "messages"), orderBy("createdAt", "asc"), limit(100));
+    const q = query(
+      collection(db, "messages"),
+      orderBy("createdAt", "asc"),
+      limit(150)
+    );
     unsubscribeMessages = onSnapshot(q, (snapshot) => {
       const chatBox = document.getElementById('chat-box');
       chatBox.innerHTML = '';
-      snapshot.forEach((doc) => {
-        const data = doc.data();
+      let count = 0;
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        const msgChannel = data.channel || 'general';
+        if (msgChannel !== currentChannel) return;
+        count++;
         const isMe = currentUser && data.uid === currentUser.uid;
-        renderMessage(data.text, data.senderName || i18n[currentLang].guest, data.createdAt, isMe);
+        renderMessage(docSnap.id, data.text, data.senderName || i18n[currentLang].guest, data.createdAt, isMe);
       });
+      if (count === 0) {
+        chatBox.innerHTML = `<div class="empty-tip">${i18n[currentLang].empty}</div>`;
+      }
       chatBox.scrollTop = chatBox.scrollHeight;
     });
   }
 
-  function renderMessage(text, sender, timestamp, isMe) {
+  function renderMessage(id, text, sender, timestamp, isMe) {
     const chatBox = document.getElementById('chat-box');
     const row = document.createElement('div');
     row.className = 'msg-row ' + (isMe ? 'me' : 'other');
@@ -722,14 +825,23 @@
     }
 
     const senderHtml = isMe ? '' : `<div class="sender-name">${escapeHtml(sender)}</div>`;
+    const delHtml = isMe ? `<button class="del-btn" onclick="deleteMsg('${id}')">${i18n[currentLang].del}</button>` : '';
 
     row.innerHTML = `
       ${senderHtml}
       <div class="bubble">${escapeHtml(text)}</div>
-      <div class="msg-meta"><span>${timeStr}</span></div>
+      <div class="msg-meta"><span>${timeStr}</span>${delHtml}</div>
     `;
     chatBox.appendChild(row);
   }
+
+  window.deleteMsg = async function(id) {
+    try {
+      await deleteDoc(doc(db, "messages", id));
+    } catch (e) {
+      alert("删除失败: " + e.message);
+    }
+  };
 
   window.sendMessage = async function() {
     const input = document.getElementById('msg-input');
@@ -739,6 +851,7 @@
     try {
       await addDoc(collection(db, "messages"), {
         text: text,
+        channel: currentChannel,
         uid: currentUser.uid,
         senderName: currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : i18n[currentLang].guest),
         createdAt: serverTimestamp()
@@ -753,6 +866,7 @@
     try {
       await addDoc(collection(db, "messages"), {
         text: emoji,
+        channel: currentChannel,
         uid: currentUser.uid,
         senderName: currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : i18n[currentLang].guest),
         createdAt: serverTimestamp()
@@ -763,9 +877,7 @@
   };
 
   window.handleKeyPress = function(e) {
-    if (e.key === 'Enter') {
-      window.sendMessage();
-    }
+    if (e.key === 'Enter') window.sendMessage();
   };
 
   function escapeHtml(str) {
